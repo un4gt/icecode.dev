@@ -1,0 +1,441 @@
+.docs {
+  width: min(93.8%, 1750px);
+  margin: 44px auto 56px;
+  display: grid;
+  grid-template-columns: 22.45% minmax(0, 1fr) 20%;
+  font-size: clamp(16px, 1.22vw, 21px);
+}
+.directory,
+.toc {
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  padding: 16px 1.4vw 0 0;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.directory button,
+.directory a,
+.toc a,
+.search-input,
+.search-results a,
+.steps blockquote {
+  display: flex;
+  align-items: center;
+}
+.directory button {
+  gap: 13px;
+  border: 1px solid var(--line-strong);
+  margin-left: 8px;
+  width: calc(100% - 8px);
+  border-radius: 8px;
+  height: 47px;
+  padding: 0 11px 0 14px;
+  font-size: 0.93em;
+  background: var(--panel);
+}
+.search-button span {
+  color: var(--muted);
+}
+.search-button kbd {
+  margin-left: auto;
+  border-radius: 6px;
+  background: var(--subtle);
+  padding: 4px 10px;
+  font: 500 0.84em var(--sans);
+}
+.directory .index-button {
+  display: none;
+}
+.directory h2 {
+  color: var(--muted);
+  font-size: 1em;
+  font-weight: 600;
+  margin: 35px 0 16px 11px;
+}
+.directory nav div + div h2 {
+  margin-top: 36px;
+}
+.directory a {
+  min-height: 45px;
+  margin-bottom: 6px;
+  gap: min(1.45vw, 25px);
+  border-radius: 9px;
+  padding: 6px 8px 6px 1.23vw;
+  font-weight: 500;
+}
+.directory a[aria-current],
+.directory a:hover {
+  color: var(--accent);
+  background: var(--selected);
+  font-weight: 620;
+}
+.doc {
+  padding: 12px 2.35vw 38px;
+  border-inline: 1px solid var(--line);
+  min-height: calc(100dvh - 160px);
+  overflow-wrap: anywhere;
+}
+.crumb {
+  color: var(--muted);
+  line-height: 1.35;
+}
+.crumb span {
+  margin: 0 0.48em;
+}
+.doc h1 {
+  font-size: 2.83em;
+  line-height: 1.25;
+  margin-top: 26px;
+  letter-spacing: 0.012em;
+}
+.doc-description {
+  font-size: 1.15em;
+  margin-top: 8px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.steps {
+  margin-top: 54px;
+  font-size: 1.05em;
+  line-height: 1.65;
+  counter-reset: sections;
+  --offset: 4.15em;
+}
+.steps h2 {
+  position: relative;
+  padding-left: 2.92em;
+  font-size: 1.42em;
+  line-height: 1.48;
+  scroll-margin-top: 20px;
+  counter-increment: sections;
+}
+.steps h2::before {
+  content: counter(sections, decimal-leading-zero);
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 1px;
+  left: 0;
+  width: 2.15em;
+  height: 1.68em;
+  font-size: 0.88em;
+  font-weight: 740;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 12px;
+}
+.steps h2:not(:first-child) {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 30px;
+}
+.steps h2:not(:first-child)::before {
+  top: 31px;
+}
+.steps > p {
+  margin: 4px 0 0 var(--offset);
+  color: var(--text);
+}
+.steps > p + p,
+.steps blockquote + p {
+  margin-top: 13px;
+}
+.steps a {
+  display: inline-block;
+  color: var(--accent);
+  border-bottom: 1px solid;
+  font-weight: 600;
+}
+.steps a:hover,
+.feedback:hover {
+  color: var(--fg);
+}
+.steps code {
+  background: var(--subtle);
+  font: 0.87em/1.4 var(--mono);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+.steps blockquote {
+  margin: 22px 0 0 var(--offset);
+  border-radius: 12px;
+  gap: 20px;
+  padding: 9px 12px 9px 24px;
+  min-height: 64px;
+  font-weight: 500;
+  background: var(--subtle);
+}
+.steps blockquote button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.steps blockquote button:not(.copied) svg:last-child,
+.steps blockquote button.copied svg:first-child {
+  display: none;
+}
+#copy-result:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 9px;
+}
+.toc {
+  padding-inline: 2.08vw 4px;
+}
+.toc h2 {
+  font-size: 1.08em;
+}
+.toc nav {
+  margin-top: 27px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.toc nav a {
+  position: relative;
+  padding-left: 16px;
+  gap: 15px;
+  margin: 0 0 20px;
+  font-size: 0.97em;
+  line-height: 1.38;
+}
+.toc nav a span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.toc nav a:hover,
+.toc nav [aria-current],
+.toc nav [aria-current] span {
+  color: var(--accent);
+  font-weight: 620;
+}
+.toc nav [aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: currentColor;
+}
+.feedback {
+  color: var(--accent);
+  gap: 10px;
+  margin-top: 24px;
+  font-weight: 580;
+}
+#doc-search {
+  width: min(600px, 92vw);
+  margin-top: 12vh;
+}
+.search-input {
+  padding: 9px 12px 9px 20px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.search-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  font-size: 18px;
+  background: none;
+  outline: none;
+  border: none;
+}
+.search-results {
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 8px;
+}
+.search-results a,
+.search-results p {
+  min-height: 48px;
+  padding: 10px 16px;
+  gap: 18px;
+}
+.search-results small {
+  color: var(--muted);
+}
+.search-results a:focus,
+.search-results a:hover {
+  background: var(--tint);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+@media (max-width: 1180px) {
+  .docs {
+    grid-template-columns: 24% minmax(0, 1fr) 21%;
+  }
+  .search-button kbd {
+    display: none;
+  }
+  .steps {
+    --offset: 3.4em;
+  }
+  .steps h2 {
+    padding-left: 2.4em;
+  }
+  .toc nav a {
+    padding-left: 10px;
+    gap: 7px;
+  }
+  .toc nav a span {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .docs {
+    grid-template-columns: 235px minmax(0, 1fr);
+  }
+  .doc {
+    border-right: none;
+  }
+  .toc {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .docs {
+    width: 87%;
+    margin: 7.35vw auto;
+    display: block;
+    font-size: clamp(16px, 4.65vw, 20px);
+  }
+  .directory {
+    display: flex;
+    position: relative;
+    max-height: none;
+    overflow: visible;
+    top: 0;
+    padding: 0;
+    gap: 4vw;
+  }
+  .directory button {
+    margin: 0;
+    font-size: 1.04em;
+    font-weight: 630;
+    height: clamp(48px, 12.5vw, 56px);
+    border-radius: 10px;
+  }
+  .directory .index-button {
+    display: flex;
+    flex: 1;
+  }
+  .directory .search-button {
+    width: clamp(48px, 13vw, 58px);
+    justify-content: center;
+    padding: 0;
+  }
+  .directory .search-button svg {
+    width: 26px;
+    height: 26px;
+  }
+  .search-button span,
+  .crumb,
+  .index-button[aria-expanded="false"] ~ nav {
+    display: none;
+  }
+  .index-button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .directory nav {
+    position: absolute;
+    top: calc(100% + 6px);
+    width: 100%;
+    z-index: 2;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    max-height: 65dvh;
+    overflow: auto;
+  }
+  .directory h2,
+  .directory nav div + div h2 {
+    margin: 12px 0 10px;
+  }
+  .directory a {
+    gap: 15px;
+  }
+  .doc {
+    padding: 0;
+    border: 0;
+  }
+  .doc h1 {
+    font-size: clamp(30px, 8.6vw, 39px);
+    margin: 6.3vw 0 4vw;
+  }
+  .doc-description {
+    font-size: 1.03em;
+    line-height: 1.55;
+  }
+  .steps {
+    margin-top: 6vw;
+    font-size: 0.95em;
+    --offset: 4.2em;
+  }
+  .steps h2 {
+    font-size: 1.3em;
+    line-height: 1.35;
+    padding-left: 3.23em;
+  }
+  .steps h2::before,
+  .steps h2:not(:first-child)::before {
+    top: 0;
+    background: #95f9db;
+    color: var(--on-mint);
+    width: 2.45em;
+    height: 1.95em;
+    font-weight: 670;
+  }
+  .steps h2:not(:first-child) {
+    margin-top: 1.6em;
+    padding-top: 0;
+    border-top: none;
+  }
+  .steps > p {
+    position: relative;
+    text-wrap: pretty;
+  }
+  .steps > p:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: -2.72em;
+    top: 0.9em;
+    bottom: -1.8em;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .steps > p + p::before {
+    top: -0.5em;
+  }
+  .steps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 12px;
+    font-size: 0.97em;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--selected);
+  }
+  .steps blockquote {
+    margin: 1.1em 0 0 2em;
+    padding: 7px 8px 7px 12px;
+    min-height: 54px;
+    gap: 8px;
+    border: 1px solid var(--line-strong);
+  }
+  .steps blockquote > svg {
+    display: none;
+  }
+  .steps blockquote button {
+    border-radius: 8px;
+    color: var(--on-mint);
+    background: var(--mint);
+  }
+}

@@ -1,0 +1,15 @@
+---
+import Document from "../../../layouts/Document.astro";
+import { pages } from "../../../lib/docs";
+import { locales } from "../../../lib/site";
+export function getStaticPaths() {
+  return locales().flatMap(({ params, props }) =>
+    pages.slice(1).map(({ slug }) => ({
+      params: { ...params, slug },
+      props: { ...props, slug },
+    })),
+  );
+}
+---
+
+<Document {...Astro.props} />

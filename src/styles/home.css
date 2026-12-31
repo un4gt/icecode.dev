@@ -1,0 +1,229 @@
+.home {
+  padding: 42px 0 5vw;
+  background: radial-gradient(
+    ellipse 440px 220px at 50% 200px,
+    color-mix(in srgb, var(--accent) 2.4%, transparent),
+    transparent
+  );
+  text-align: center;
+  overflow: clip;
+}
+.home .version {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  font: 470 18.5px/26px var(--mono);
+}
+.version:hover {
+  color: var(--accent);
+}
+.version svg {
+  margin-left: -5px;
+}
+.home h1 {
+  margin: 6px auto 0;
+  font: 590 clamp(76px, 5.74vw, 97px)/1 var(--display);
+  letter-spacing: -0.029em;
+  word-spacing: -0.045em;
+}
+.home h1 strong {
+  font-weight: 830;
+  letter-spacing: -0.022em;
+  color: var(--brand);
+}
+.slogan {
+  margin-top: -5px;
+  font: 745 clamp(25px, 1.96vw, 33px)/1.22 var(--display);
+}
+.intro {
+  margin-top: 1px;
+  color: var(--text);
+  font-size: clamp(19px, 1.39vw, 24px);
+  line-height: 1.5;
+  letter-spacing: 0.075em;
+}
+:lang(en) > .intro {
+  letter-spacing: 0;
+}
+.home-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 29px;
+  margin: 13px auto 0;
+  font-size: 20px;
+}
+.home-actions .primary {
+  height: 51px;
+  width: max-content;
+  min-width: 240px;
+}
+.home-actions .split {
+  gap: 0;
+  min-width: 298px;
+}
+.split > a,
+.split summary,
+.web-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 100%;
+}
+.split > a {
+  padding-left: 28px;
+  flex: auto;
+}
+.split .dropdown {
+  height: 100%;
+}
+.split summary {
+  width: 65px;
+  padding-right: 11px;
+}
+.split summary:hover {
+  opacity: 0.65;
+}
+.web-link {
+  height: 51px;
+  width: 220px;
+  border: 1.5px solid var(--outline);
+  border-radius: 11px;
+  font-weight: 620;
+  gap: 9px;
+}
+.web-link:disabled {
+  color: var(--text);
+  font-weight: 550;
+}
+.web-link:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.showcase {
+  margin-top: 29px;
+}
+.showcase [role="tablist"] {
+  display: flex;
+  justify-content: space-between;
+  width: min(514px, 88%);
+  margin: auto;
+  border-bottom: 1px solid var(--line);
+}
+.showcase [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 56px;
+  font-size: 19px;
+  font-weight: 500;
+  padding: 0 19px;
+  position: relative;
+}
+.showcase [role="tab"][aria-selected="true"] {
+  font-weight: 650;
+  color: var(--accent);
+}
+.showcase [role="tab"]:hover {
+  color: var(--accent);
+}
+.showcase [aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+  inset: auto 0 -2px;
+}
+.home-stage {
+  width: min(80.9%, 1600px);
+  margin: 29px auto 0;
+}
+.home-stage #mobile-panel {
+  max-width: 400px;
+  margin-inline: auto;
+}
+.home-stage #mobile-panel .placeholder {
+  padding-top: 120px;
+}
+@media (max-width: 760px) {
+  .home {
+    padding-top: clamp(28px, 7.4vw, 46px);
+  }
+  .home .version {
+    display: flex;
+    gap: 11px;
+    width: fit-content;
+    font-size: clamp(13px, 3.45vw, 17px);
+    height: 44px;
+    margin: calc(0.75em - 22px) auto;
+  }
+  .version svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .home h1 {
+    font-size: min(14.5vw, 78px);
+    margin-top: 3vw;
+  }
+  .slogan {
+    font-size: min(4.5vw, 25px);
+    margin-top: 1.5vw;
+    letter-spacing: -0.008em;
+  }
+  .intro {
+    font-size: min(3.68vw, 19px);
+    margin: 1.1vw auto 0;
+    max-width: 94%;
+    letter-spacing: 0.03em;
+  }
+  .home-actions {
+    width: min(81%, 460px);
+    gap: 3.5vw;
+    margin-top: min(3.6vw, 23px);
+    font-size: clamp(13px, 3.82vw, 18px);
+  }
+  .home-actions .primary,
+  .home-actions .web-link {
+    height: clamp(44px, 10vw, 50px);
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+    border-radius: 8px;
+  }
+  .home-actions svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .showcase {
+    margin-top: min(2.8vw, 24px);
+  }
+  .showcase [role="tablist"] {
+    width: min(81.5%, 460px);
+  }
+  .showcase [role="tab"] {
+    height: clamp(44px, 11vw, 54px);
+    font-size: min(3.55vw, 18px);
+    padding: 0 2.7vw;
+    gap: 2.3vw;
+  }
+  .showcase [role="tab"] svg {
+    width: 1.27em;
+    height: 1.27em;
+  }
+  .home-stage {
+    width: 86.2%;
+    margin-top: min(7.2vw, 34px);
+  }
+  .home-stage.grid::before {
+    inset: -40px -10%;
+  }
+  .home-stage #mobile-panel .placeholder {
+    justify-content: start;
+    padding-top: min(37vw, 170px);
+    gap: 12px;
+  }
+}

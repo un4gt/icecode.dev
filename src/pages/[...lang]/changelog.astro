@@ -1,0 +1,125 @@
+---
+import { ArrowUpRight, ChevronDown, Download, Search } from "@lucide/astro";
+import Site from "../../layouts/Site.astro";
+import PlatformIcon from "../../components/PlatformIcon.astro";
+import ReleaseStatus from "../../components/ReleaseStatus.astro";
+import { releases } from "../../lib/releases";
+import { packagesFor } from "../../lib/packages";
+import { locales, translate } from "../../lib/site";
+import "../../styles/changelog.css";
+
+export const getStaticPaths = locales;
+const { lang } = Astro.props;
+const t = translate(lang);
+const title = t("更新日志", "Changelog");
+const description = t("按版本查看发布记录与下载链接。", "Browse release notes and downloads by version.");
+const search = t("搜索版本", "Search versions");
+---
+
+<Site page="changelog" {lang} title={title + " · ICE Code"} {description}>
+  <div class="changelog">
+    <div class="log-header">
+      <div>
+        <p>{description}</p>
+        <h1>{title}</h1>
+      </div>
+      {!!releases.length && (
+        <label>
+          <Search size={26} />
+          <input type="search" aria-label={search} placeholder={search} />
+        </label>
+      )}
+    </div>
+    <ReleaseStatus {lang} />
+    <div class="timeline">
+      {releases.map((release, index) => {
+        const date = release.published.slice(0, 10);
+        const files = packagesFor(release);
+        return (
+          <article
+            id={release.tag}
+            data-search={[release.tag, release.channel, date, date.replaceAll("-", ".")]
+              .join(" ")
+              .toLowerCase()}
+          >
+            <time datetime={release.published}>{date.replaceAll("-", ".")}</time>
+            <details open={index === 0}>
+              <summary>
+                <span class="log-version">
+                  {release.version}
+                  <span>{release.channel}</span>
+                </span>
+                <code>{release.tag}</code>
+                <ChevronDown size={26} />
+              </summary>
+              <div class="log-content">
+                {!!release.notes.length && (
+                  <ul>
+                    {release.notes.map((note) => (
+                      <li>{note}</li>
+                    ))}
+                  </ul>
+                )}
+                <div class="log-downloads">
+                  {files.map(({ label, platform, files }) => (
+                    <a href={files[0].url} title={files[0].name}>
+                      <PlatformIcon {platform} solid />
+                      {label} <Download size={26} />
+                    </a>
+                  ))}
+                </div>
+                <div class="log-links">
+                  <a href={release.url}>
+                    {t("查看发行说明", "Release notes")}
+                    <ArrowUpRight />
+                  </a>
+                  {release.mirror && (
+                    <a href={release.mirror}>
+                      {t("CNB 国内镜像", "CNB mirror")}
+                      <ArrowUpRight />
+                    </a>
+                  )}
+                </div>
+                {!!files.length && (
+                  <details class="mobile-files">
+                    <summary>
+                      <Download size={20} />
+                      {t("下载此版本", "Download this release")} <ChevronDown size={20} />
+                    </summary>
+                    {files.map(({ label, files }) => (
+                      <a href={files[0].url}>
+                        {label} <Download size={18} />
+                      </a>
+                    ))}
+                  </details>
+                )}
+              </div>
+            </details>
+          </article>
+        );
+      })}
+    </div>
+    <p class="no-results" hidden role="status">
+      {t("没有匹配的版本。", "No matching versions.")}
+    </p>
+  </div>
+</Site>
+<script>
+  const search = document.querySelector<HTMLInputElement>(".log-header input");
+  const entries = Array.from(document.querySelectorAll<HTMLElement>("[data-search]"));
+  const empty = document.querySelector<HTMLElement>(".no-results")!;
+  search?.addEventListener("input", () => {
+    const query = search.value.trim().toLowerCase();
+    for (const entry of entries) entry.hidden = !entry.dataset.search!.includes(query);
+    empty.hidden = entries.some((entry) => !entry.hidden);
+  });
+  function openTag() {
+    const entry = entries.find((item) => item.id === decodeURIComponent(location.hash.slice(1)));
+    if (entry) {
+      entry.querySelector("details")!.open = true;
+      entry.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openTag);
+  if (location.hash) openTag();
+</script>

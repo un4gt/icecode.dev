@@ -1,0 +1,257 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/ice-sc.woff2") format("woff2");
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Montserrat;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --sans: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --display: Montserrat, var(--sans);
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --bg: #f8fbfb;
+  --fg: #0c201f;
+  --text: #263743;
+  --muted: #4b5865;
+  --accent: #007861;
+  --brand: #008b79;
+  --mint: #63f4d8;
+  --on-mint: #041d1a;
+  --line: #d1dfe6;
+  --line-strong: #a8b9c6;
+  --outline: #86959f;
+  --panel: #fff;
+  --tint: #e8f9f5;
+  --selected: #ccf9eb;
+  --subtle: #eef3f6;
+  --grid: rgb(61 218 194 / 19%);
+  --shadow: 0 6px 20px rgb(23 60 53 / 10%);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050f10;
+  --fg: #f5f9f8;
+  --text: #d9e2e1;
+  --muted: #b5c2c4;
+  --accent: #67f3d9;
+  --brand: #5ff3d9;
+  --line: #324749;
+  --line-strong: #587072;
+  --outline: #becaca;
+  --panel: #0b1719;
+  --tint: #0b2825;
+  --selected: #103832;
+  --subtle: #132124;
+  --grid: rgb(45 215 187 / 9%);
+  --shadow: 0 8px 26px rgb(0 0 0 / 24%);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+body {
+  font-family: var(--sans);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+button:not(:disabled),
+select,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+img,
+svg {
+  display: block;
+}
+svg {
+  flex-shrink: 0;
+}
+svg.lucide {
+  stroke-width: 1.75;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+::selection {
+  color: var(--on-mint);
+  background: var(--mint);
+}
+.icon-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.icon-button:hover {
+  color: var(--accent);
+}
+.dropdown {
+  position: relative;
+}
+.options {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 4;
+  min-width: 152px;
+  width: max-content;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+.options :is(button, a) {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 7px;
+}
+.options :is(button, a):hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog {
+  padding: 0;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  max-width: 94vw;
+}
+dialog::backdrop {
+  background-color: rgb(0 9 10 / 66%);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.grid {
+  position: relative;
+  isolation: isolate;
+}
+.grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -65px -7%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    radial-gradient(ellipse, color-mix(in srgb, var(--accent) 5%, transparent), transparent 73%);
+  background-size:
+    53px 46px,
+    53px 46px,
+    100% 100%;
+  background-position: center top;
+  mask-image:
+    linear-gradient(transparent, black 15%, black 85%, transparent),
+    linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  mask-composite: intersect;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72em;
+  font-weight: 680;
+  background: var(--mint);
+  color: var(--on-mint);
+  border-radius: 11px;
+}
+.primary:hover {
+  background: #82f7df;
+}
+.dot {
+  width: 0.61em;
+  height: 0.61em;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .grid::before {
+    background-size:
+      25px 25px,
+      25px 25px,
+      100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

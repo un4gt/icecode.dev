@@ -1,0 +1,131 @@
+---
+import { ArrowUpRight, Check, ChevronDown, Copy, MessageSquare, Search, X } from "@lucide/astro";
+import Github from "../components/Github.astro";
+import { documents } from "../lib/docs";
+import { repository, translate, type Language } from "../lib/site";
+import Site from "./Site.astro";
+import "../styles/docs.css";
+
+interface Props {
+  lang: Language;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const t = translate(lang);
+const docs = documents(lang);
+const page = docs.find((entry) => entry.slug === slug)!;
+const { Content, getHeadings } = page.file;
+const headings = getHeadings().filter((heading) => heading.depth === 2);
+const groups = [...new Set(docs.map((entry) => entry.group))];
+const search = t("搜索文档", "Search docs");
+const label = t("文档", "Docs");
+const index = docs.flatMap((doc) => {
+  const paragraphs = doc.file.rawContent().split(/^## /m).slice(1);
+  return doc.file
+    .getHeadings()
+    .filter((section) => section.depth === 2)
+    .map((section, i) => ({
+      href: doc.href + "#" + section.slug,
+      title: doc.title,
+      section: section.text,
+      body: [doc.title, doc.description, paragraphs[i]].join(" ").toLowerCase(),
+    }));
+});
+---
+
+<Site {lang} page="docs" title={page.title + " · ICE Code " + label} description={page.description}>
+  <div class="docs">
+    <aside class="directory">
+      <button aria-controls="doc-menu" aria-expanded="false" class="index-button">
+        {t("文档目录", "Contents")}
+        <ChevronDown />
+      </button>
+      <button class="search-button" data-dialog="doc-search" aria-haspopup="dialog" aria-label={search}>
+        <Search size={21} />
+        <span>{search}</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <nav id="doc-menu" aria-label={t("文档目录", "Documentation navigation")}>
+        {groups.map((group) => (
+          <div>
+            <h2>{group}</h2>
+            {docs
+              .filter((doc) => doc.group === group)
+              .map(({ slug: id, href, title, icon: Icon }) => (
+                <a href={href} aria-current={slug === id ? "page" : undefined}>
+                  <Icon size={26} />
+                  {title}
+                </a>
+              ))}
+          </div>
+        ))}
+      </nav>
+    </aside>
+    <article class="doc">
+      <p class="crumb">
+        {label} <span>/</span> {page.group}
+      </p>
+      <h1>{page.title}</h1>
+      <p class="doc-description">{page.description}</p>
+      <div class="steps">
+        <Content />
+      </div>
+    </article>
+    <aside class="toc">
+      <h2>{t("本页内容", "On this page")}</h2>
+      <nav>
+        {headings.map(({ slug, text }, i) => (
+          <a href={"#" + slug} aria-current={i === 0 ? "location" : undefined}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            {text}
+          </a>
+        ))}
+      </nav>
+      <a class="feedback" href={repository + "/issues"}>
+        <Github size={22} />
+        {t("GitHub 反馈", "GitHub Issues")} <ArrowUpRight size={21} />
+      </a>
+    </aside>
+  </div>
+  <dialog id="doc-search" aria-label={search}>
+    <div class="search-panel">
+      <div class="search-input">
+        <Search />
+        <input type="search" placeholder={search} aria-label={search} />
+        <button class="icon-button" data-close aria-label={t("关闭搜索", "Close search")}>
+          <X size={22} />
+        </button>
+      </div>
+      <div class="search-results">
+        {index.map((result) => (
+          <a href={result.href} data-body={result.body}>
+            <small>{result.title}</small> {result.section}
+          </a>
+        ))}
+        <p hidden role="status">
+          {t("未找到相关文档。", "No documentation found.")}
+        </p>
+      </div>
+    </div>
+  </dialog>
+  <template id="example-controls">
+    <MessageSquare size={22} />
+    <button
+      class="icon-button"
+      title={t("复制示例", "Copy example")}
+      aria-label={t("复制示例", "Copy example")}
+    >
+      <Copy size={22} />
+      <Check size={22} />
+    </button>
+  </template>
+  <span
+    id="copy-result"
+    role="status"
+    data-success={t("已复制", "Copied")}
+    data-failure={t("请手动复制", "Select and copy manually")}
+  ></span>
+</Site>
+<script>
+  import "../scripts/docs";
+</script>

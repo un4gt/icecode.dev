@@ -1,0 +1,187 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Boxes,
+  ChevronDown,
+  CodeXml,
+  GitBranch,
+  Layers,
+  Monitor,
+  Smartphone,
+  Users,
+  Terminal,
+  Puzzle,
+  MonitorSmartphone,
+} from "@lucide/astro";
+import Site from "../../layouts/Site.astro";
+import Preview from "../../components/Preview.astro";
+import { link, locales, translate } from "../../lib/site";
+import "../../styles/features.css";
+
+export const getStaticPaths = locales;
+const { lang } = Astro.props;
+const t = translate(lang);
+const description = t(
+  "从发起任务到审阅改动，在同一个窗口里完成。",
+  "Start a task and review the changes in the same window.",
+);
+const phoneIcons = [Users, CodeXml, Terminal, Layers, Puzzle, MonitorSmartphone];
+const features = [
+  {
+    key: "agents",
+    Icon: Layers,
+    title: t("多 Agent", "Multiple agents"),
+    doc: "agents",
+    intro: t("为每个会话选择合适的编程助手。", "Choose the right coding agent for each conversation."),
+    detail: t(
+      "选择 Codex、Claude Code、OpenCode 或 Pi，也可以通过 ACP 协议接入兼容的编程助手。",
+      "Choose Codex, Claude Code, OpenCode or Pi. Connect compatible agents via the Agent Client Protocol (ACP).",
+    ),
+  },
+  {
+    key: "review",
+    Icon: CodeXml,
+    title: t("代码审阅", "Code review"),
+    doc: "review",
+    intro: t("在工作空间中逐个文件查看改动。", "Review changes file by file in your workspace."),
+    detail: t(
+      "对照 Git Diff 中的新增行和删除行，结合语法高亮查看上下文，再回到会话里提出修改意见。",
+      "Inspect additions and deletions in Git diffs with syntax highlighting, then follow up in the conversation.",
+    ),
+  },
+  {
+    key: "terminal",
+    Icon: GitBranch,
+    title: t("终端与 Git", "Terminal and Git"),
+    doc: "terminal",
+    intro: t(
+      "在项目终端中运行命令、检查 Git 状态。",
+      "Run commands and check Git status in the project terminal.",
+    ),
+    detail: t(
+      "核对当前分支和工作目录，运行项目已有的检查命令，把失败信息发给助手继续排查。",
+      "Check your branch and working directory. Run the project’s checks and share failures with the agent.",
+    ),
+  },
+  {
+    key: "environments",
+    Icon: Monitor,
+    title: t("本地与远程环境", "Local and remote"),
+    doc: "environments",
+    intro: t("在本地、WSL 和远程环境之间切换。", "Switch between local, WSL and remote environments."),
+    detail: t(
+      "按项目选择运行环境。每个环境独立管理可用的编程助手和模型偏好。",
+      "Choose where to run a project. Each environment has its own agents and model preferences.",
+    ),
+  },
+  {
+    key: "mcp",
+    Icon: Boxes,
+    title: t("MCP 扩展", "MCP extensions"),
+    doc: "mcp",
+    intro: t(
+      "通过 MCP 为编程助手连接外部工具。",
+      "Give your coding agent access to external tools with MCP.",
+    ),
+    detail: t(
+      "根据助手支持的配置连接可信的 MCP 服务，在任务中使用其提供的工具。",
+      "Connect trusted MCP servers using the agent’s supported configuration and use their tools in a task.",
+    ),
+  },
+  {
+    key: "cross-device",
+    Icon: Smartphone,
+    title: t("跨端访问", "Cross-device access"),
+    doc: "environments",
+    intro: t("在桌面端和浏览器中继续工作。", "Continue work on desktop and in your browser."),
+    detail: t(
+      "在另一台设备上使用工作空间的授权链接，查看已分享环境中的项目和会话。",
+      "Use an authorized workspace link on another device to access projects and conversations in the shared environment.",
+    ),
+  },
+] as const;
+---
+
+<Site {lang} page="features" title={t("功能", "Features") + " · ICE Code"} {description}>
+  <div class="features">
+    <h1>
+      <span>
+        {t("一个工作空间，多种", "One workspace, multiple ")}
+        <em>{t("编程助手", "coding agents")}</em>
+      </span>
+      <span>{t("功能", "Features")}</span>
+    </h1>
+    <p class="features-intro">{description}</p>
+    <div class="guide">
+      {features.map(({ key, title, intro, detail, Icon, doc }, index) => {
+        const PhoneIcon = phoneIcons[index];
+        return (
+          <section class:list={["feature", { current: index === 0 }]}>
+            <div class="feature-text">
+              <h2>
+                <button aria-expanded={index === 0 ? "true" : "false"} aria-controls={key}>
+                  <Icon size={26} class="wide-icon" />
+                  <PhoneIcon size={26} class="phone-icon" />
+                  {title}
+                  <ChevronDown size={22} />
+                </button>
+              </h2>
+              <p>{intro}</p>
+            </div>
+            <div class="feature-demo grid" id={key}>
+              <Preview name={key} {lang} />
+              {key === "cross-device" && <Preview name="mobile" {lang} paired />}
+              <div class="explanation">
+                <h3>{title}</h3>
+                <p>{detail}</p>
+                <a href={link(lang, "docs/" + doc)}>
+                  {t("查看文档", "Read the docs")} <ArrowUpRight size={20} />
+                </a>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+      <div class="pager">
+        <span aria-live="polite">
+          <b>01</b> / 06
+        </span>
+        <button disabled aria-label={t("上一项", "Previous feature")}>
+          <ArrowLeft size={20} />
+        </button>
+        <button aria-label={t("下一项", "Next feature")}>
+          <ArrowRight size={20} />
+        </button>
+      </div>
+    </div>
+  </div>
+</Site>
+<script>
+  const items = Array.from(document.querySelectorAll(".feature"));
+  const [previous, next] = document.querySelectorAll<HTMLButtonElement>(".pager button");
+  const small = matchMedia("(max-width: 760px)");
+  let current = 0;
+  function showFeature(index: number) {
+    current = index;
+    items.forEach((item, i) => {
+      item.classList.toggle("current", i === current);
+      item.querySelector("button")!.setAttribute("aria-expanded", String(i === current));
+    });
+    document.querySelector(".pager b")!.textContent = String(index + 1).padStart(2, "0");
+    previous.disabled = index <= 0;
+    next.disabled = index >= items.length - 1;
+  }
+  items.forEach((item, index) => {
+    item.querySelector("button")!.addEventListener("click", () => {
+      showFeature(current === index && small.matches ? -1 : index);
+      if (small.matches && item.getBoundingClientRect().top < 0) item.scrollIntoView();
+    });
+  });
+  small.addEventListener("change", () => {
+    if (current < 0) showFeature(0);
+  });
+  previous.addEventListener("click", () => showFeature(current - 1));
+  next.addEventListener("click", () => showFeature(current + 1));
+</script>

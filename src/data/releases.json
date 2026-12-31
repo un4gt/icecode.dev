@@ -1,0 +1,380 @@
+{
+  "verified": "2026-12-30T16:40:38.584Z",
+  "releases": [
+    {
+      "tag": "v0.8.4-nightly.20261229.26.1",
+      "version": "v0.8.4",
+      "published": "2026-12-29T20:19:17Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.8.4-nightly.20261229.26.1",
+      "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/tag/v0.8.4-nightly.20261229.26.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/IceCode-win-Setup.exe",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/IceCode.AppImage",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/IceCode.AppImage"
+          },
+          {
+            "name": "ice-code_0.8.4-0.nightly.20261229.26.1_amd64.deb",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/ice-code_0.8.4-0.nightly.20261229.26.1_amd64.deb",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/ice-code_0.8.4-0.nightly.20261229.26.1_amd64.deb"
+          },
+          {
+            "name": "ice-code-0.8.4-0.nightly.20261229.26.1.x86_64.rpm",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/ice-code-0.8.4-0.nightly.20261229.26.1.x86_64.rpm",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/ice-code-0.8.4-0.nightly.20261229.26.1.x86_64.rpm"
+          },
+          {
+            "name": "ice-code-0.8.4nightly.20261229.26.1-1-x86_64.pkg.tar.zst",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/ice-code-0.8.4nightly.20261229.26.1-1-x86_64.pkg.tar.zst",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/ice-code-0.8.4nightly.20261229.26.1-1-x86_64.pkg.tar.zst"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.4-nightly.20261229.26.1/SHA256SUMS",
+        "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.4-nightly.20261229.26.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.8.1-nightly.20261227.25.1",
+      "version": "v0.8.1",
+      "published": "2026-12-27T23:54:20Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.8.1-nightly.20261227.25.1",
+      "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/tag/v0.8.1-nightly.20261227.25.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/IceCode-win-Setup.exe",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/IceCode.AppImage",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/IceCode.AppImage"
+          },
+          {
+            "name": "ice-code_0.8.1-0.nightly.20261227.25.1_amd64.deb",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/ice-code_0.8.1-0.nightly.20261227.25.1_amd64.deb",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/ice-code_0.8.1-0.nightly.20261227.25.1_amd64.deb"
+          },
+          {
+            "name": "ice-code-0.8.1-0.nightly.20261227.25.1.x86_64.rpm",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/ice-code-0.8.1-0.nightly.20261227.25.1.x86_64.rpm",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/ice-code-0.8.1-0.nightly.20261227.25.1.x86_64.rpm"
+          },
+          {
+            "name": "ice-code-0.8.1nightly.20261227.25.1-1-x86_64.pkg.tar.zst",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/ice-code-0.8.1nightly.20261227.25.1-1-x86_64.pkg.tar.zst",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/ice-code-0.8.1nightly.20261227.25.1-1-x86_64.pkg.tar.zst"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.1-nightly.20261227.25.1/SHA256SUMS",
+        "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.1-nightly.20261227.25.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.8.0-nightly.20261224.24.1",
+      "version": "v0.8.0",
+      "published": "2026-12-24T04:11:10Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.8.0-nightly.20261224.24.1",
+      "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/tag/v0.8.0-nightly.20261224.24.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.0-nightly.20261224.24.1/IceCode-win-Setup.exe",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.0-nightly.20261224.24.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.0-nightly.20261224.24.1/IceCode.AppImage",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.0-nightly.20261224.24.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.0-nightly.20261224.24.1/ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.0-nightly.20261224.24.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.8.0-nightly.20261224.24.1/SHA256SUMS",
+        "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.8.0-nightly.20261224.24.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.7.7-nightly.20261220.21.1",
+      "version": "v0.7.7",
+      "published": "2026-12-20T20:40:27Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.7.7-nightly.20261220.21.1",
+      "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/tag/v0.7.7-nightly.20261220.21.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.7-nightly.20261220.21.1/IceCode-win-Setup.exe",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.7.7-nightly.20261220.21.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.7-nightly.20261220.21.1/IceCode.AppImage",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.7.7-nightly.20261220.21.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.7-nightly.20261220.21.1/ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.7.7-nightly.20261220.21.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.7-nightly.20261220.21.1/SHA256SUMS",
+        "mirror": "https://cnb.cool/code-with-magic/ice-code-releases/-/releases/download/v0.7.7-nightly.20261220.21.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.7.0-nightly.20261218.20.1",
+      "version": "v0.7.0",
+      "published": "2026-12-18T19:14:10Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.7.0-nightly.20261218.20.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.0-nightly.20261218.20.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.0-nightly.20261218.20.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.0-nightly.20261218.20.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.7.0-nightly.20261218.20.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.6.0-nightly.20261216.19.1",
+      "version": "v0.6.0",
+      "published": "2026-12-16T07:13:11Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.6.0-nightly.20261216.19.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.6.0-nightly.20261216.19.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.6.0-nightly.20261216.19.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.6.0-nightly.20261216.19.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.6.0-nightly.20261216.19.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.5.0-nightly.20261213.18.1",
+      "version": "v0.5.0",
+      "published": "2026-12-13T20:24:23Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.5.0-nightly.20261213.18.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.5.0-nightly.20261213.18.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.5.0-nightly.20261213.18.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.5.0-nightly.20261213.18.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.5.0-nightly.20261213.18.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.4.0-nightly.20261212.16.1",
+      "version": "v0.4.0",
+      "published": "2026-12-12T06:17:56Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.4.0-nightly.20261212.16.1",
+      "notes": [],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.4.0-nightly.20261212.16.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.4.0-nightly.20261212.16.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.4.0-nightly.20261212.16.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.4.0-nightly.20261212.16.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.3.0-nightly.20261211.15.1",
+      "version": "v0.3.0",
+      "published": "2026-12-11T07:55:02Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.3.0-nightly.20261211.15.1",
+      "notes": [
+        "feat(desktop): redesign UI/UX, brand identity, global motion & draft-dock FLIP"
+      ],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.3.0-nightly.20261211.15.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.3.0-nightly.20261211.15.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-server-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.3.0-nightly.20261211.15.1/ice-server-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.3.0-nightly.20261211.15.1/SHA256SUMS"
+      }
+    },
+    {
+      "tag": "v0.1.0-nightly.20261210.13.1",
+      "version": "v0.1.0",
+      "published": "2026-12-10T08:57:15Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code/releases/tag/v0.1.0-nightly.20261210.13.1",
+      "notes": [
+        "eat(provider): 接入 Antigravity，优先复用运行环境中的 agy 登录",
+        "feat(desktop): 添加桌面端界面多语言支持（English / 简体中文）"
+      ],
+      "packages": {
+        "windows": [
+          {
+            "name": "IceCode-win-Setup.exe",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.1.0-nightly.20261210.13.1/IceCode-win-Setup.exe"
+          }
+        ],
+        "linux": [
+          {
+            "name": "IceCode.AppImage",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.1.0-nightly.20261210.13.1/IceCode.AppImage"
+          }
+        ],
+        "server": [
+          {
+            "name": "ice-code-server-x86_64-unknown-linux-gnu.tar.xz",
+            "url": "https://github.com/un4gt/ice-code/releases/download/v0.1.0-nightly.20261210.13.1/ice-code-server-x86_64-unknown-linux-gnu.tar.xz"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS",
+        "url": "https://github.com/un4gt/ice-code/releases/download/v0.1.0-nightly.20261210.13.1/SHA256SUMS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+---
+import Header from "../components/Header.astro";
+import { link, type Language, type Page } from "../lib/site";
+import "../styles/global.css";
+
+interface Props {
+  lang: Language;
+  page: Page;
+  title: string;
+  description: string;
+}
+const { lang, page, title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/^\/(?:en\/)?/, "").replace(/\/$/, "");
+const zh = new URL(link("zh", path), Astro.site);
+const en = new URL(link("en", path), Astro.site);
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const media = matchMedia("(prefers-color-scheme: dark)");
+        let preference = "system";
+        try {
+          if (root.lang === "zh-CN" && localStorage.getItem("ice.language") === "en") {
+            location.replace("/en" + location.pathname + location.search + location.hash);
+          }
+          preference = localStorage.getItem("ice.theme") || "system";
+        } catch {}
+        function applyTheme() {
+          root.dataset.theme = preference === "system" ? (media.matches ? "dark" : "light") : preference;
+          root.dataset.preference = preference;
+        }
+        applyTheme();
+        media.addEventListener("change", applyTheme);
+        document.addEventListener("click", (event) => {
+          const option = event.target.closest("[data-theme-choice]");
+          if (option) {
+            preference = option.dataset.themeChoice;
+            applyTheme();
+            try {
+              localStorage.setItem("ice.theme", preference);
+            } catch {}
+          }
+          const language = event.target.closest("[data-language]");
+          if (language) {
+            try {
+              localStorage.setItem("ice.language", language.dataset.language);
+            } catch {}
+          }
+        });
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={lang === "zh" ? zh : en} />
+    <link rel="alternate" hreflang="zh-CN" href={zh} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="x-default" href={zh} />
+    <link rel="icon" type="image/png" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <Header {lang} {page} {path} />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>("details.dropdown");
+  for (const menu of menus) {
+    const trigger = menu.querySelector("summary")!;
+    const items = Array.from(menu.querySelectorAll<HTMLElement>("a, button"));
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        trigger.focus();
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        menu.open = true;
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        const next = event.key === "ArrowDown" ? index + 1 : index < 0 ? items.length - 1 : index - 1;
+        items[(next + items.length) % items.length]?.focus();
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+    });
+    document.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      if (!menu.contains(target)) menu.open = false;
+      else if (target.closest("button, a")) {
+        menu.open = false;
+        trigger.focus();
+      }
+    });
+  }
+  for (const opener of document.querySelectorAll<HTMLButtonElement>("[data-dialog]")) {
+    const dialog = document.getElementById(opener.dataset.dialog!) as HTMLDialogElement;
+    opener.addEventListener("click", () => dialog.showModal());
+    dialog.addEventListener("close", () => opener.focus({ preventScroll: true }));
+  }
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog || (event.target as Element).closest("[data-close]")) dialog.close();
+    });
+  }
+</script>

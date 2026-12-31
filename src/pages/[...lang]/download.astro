@@ -1,0 +1,158 @@
+---
+import { ArrowUpRight, Download, ChevronDown, CircleAlert, ShieldCheck } from "@lucide/astro";
+import Site from "../../layouts/Site.astro";
+import PlatformIcon from "../../components/PlatformIcon.astro";
+import ReleaseStatus from "../../components/ReleaseStatus.astro";
+import { packagesFor } from "../../lib/packages";
+import { latest } from "../../lib/releases";
+import { link, locales, translate } from "../../lib/site";
+import "../../styles/download.css";
+
+export const getStaticPaths = locales;
+const { lang } = Astro.props;
+const t = translate(lang);
+const installers = latest ? packagesFor(latest) : [];
+---
+
+<Site
+  {lang}
+  page="download"
+  title={t("下载 ICE Code", "Download ICE Code")}
+  description={t(
+    "选择适合你系统的安装文件和下载来源，并核对校验和。",
+    "Find an ICE Code installer, choose a download source and verify checksums.",
+  )}
+>
+  <div class="downloads">
+    <h1>
+      {t("下载", "Download")}{" "}
+      <span>
+        <strong>ICE</strong> Code
+      </span>
+    </h1>
+    <ReleaseStatus {lang} />
+    {latest && (
+      <>
+        <div class="release-line">
+          <span class="dot" />
+          <span class="tag">
+            {latest.channel} ・ {latest.tag}
+          </span>
+          <a href={link(lang, "changelog")}>
+            {t("更新日志", "Changelog")}
+            <ArrowUpRight size={28} />
+          </a>
+          <a class="short-tag" href={link(lang, "changelog")} title={latest.tag}>
+            {latest.version} · {latest.channel}
+          </a>
+        </div>
+        {installers
+          .filter((item) => item.platform !== "server")
+          .map(({ platform, label, files }) => (
+            <div class="recommendation" data-platform={platform} hidden>
+              <PlatformIcon {platform} size={56} />
+              <div>
+                <b>{label}</b>
+                <code>{files[0].name}</code>
+              </div>
+              <a class="primary" href={files[0].url}>
+                <Download size={28} />
+                {t("下载 " + label.split(" ")[0] + " 版", "Download for " + label.split(" ")[0])}
+              </a>
+            </div>
+          ))}
+        <h2>{t("全部平台", "All platforms")}</h2>
+        {installers.length ? (
+          <div class="platforms">
+            <div class="row table-header">
+              <span>{t("平台", "Platform")}</span>
+              <span>{t("安装文件", "Installer")}</span>
+              <span>{t("下载来源", "Download source")}</span>
+            </div>
+            {installers.map(({ platform, label, files }) => (
+              <section class="row platform">
+                <h3>
+                  <PlatformIcon {platform} size={35} />
+                  {label}
+                </h3>
+                <div class="filename">
+                  <code>{files[0].name}</code>
+                  {files.length > 1 && (
+                    <>
+                      <ChevronDown size={20} />
+                      <select aria-label={label + " " + t("安装文件", "installer")}>
+                        {files.map((file) => (
+                          <option value={file.name}>{file.name}</option>
+                        ))}
+                      </select>
+                    </>
+                  )}
+                </div>
+                <div class="sources">
+                  {files.map((file, index) => (
+                    <div hidden={index !== 0}>
+                      <a href={file.url} title={file.name}>
+                        GitHub <Download size={20} />
+                      </a>
+                      {file.mirror && (
+                        <a href={file.mirror} title={file.name}>
+                          {t("CNB 国内镜像", "CNB mirror")} <Download size={20} />
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <p>
+            <a href={latest.url}>
+              {t("暂无匹配的安装包，查看发行页", "No matching installers. View release")} ↗
+            </a>
+          </p>
+        )}
+        <div class="checksum">
+          {latest.checksums && (
+            <a href={latest.checksums.url}>
+              <ShieldCheck size={28} /> {latest.checksums.name} <Download size={20} />
+            </a>
+          )}
+          {latest.channel !== "Stable" && (
+            <p>
+              <CircleAlert size={23} />
+              {latest.channel}{" "}
+              {t(
+                "为预览版本，可能存在尚未发现的问题。",
+                "is a preview build and may contain undiscovered issues.",
+              )}
+            </p>
+          )}
+        </div>
+      </>
+    )}
+  </div>
+</Site>
+<script>
+  import { desktopPlatform } from "../../lib/device";
+  function recommend() {
+    const platform = desktopPlatform();
+    for (const banner of document.querySelectorAll<HTMLElement>(".recommendation")) {
+      banner.hidden = banner.dataset.platform !== platform;
+    }
+  }
+  recommend();
+  matchMedia("(max-width: 760px)").addEventListener("change", recommend);
+  for (const selector of document.querySelectorAll<HTMLSelectElement>(".filename select")) {
+    const row = selector.closest(".platform")!;
+    const filename = row.querySelector("code")!;
+    function changePackage() {
+      filename.textContent = selector.value;
+      row.querySelectorAll<HTMLElement>(".sources > div").forEach((sources, index) => {
+        sources.hidden = selector.selectedIndex !== index;
+      });
+    }
+    selector.addEventListener("change", changePackage);
+    changePackage();
+  }
+</script>

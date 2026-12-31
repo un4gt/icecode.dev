@@ -1,0 +1,181 @@
+---
+import { Image, getImage } from "astro:assets";
+import { Image as Photo, X } from "@lucide/astro";
+import { capture, themes, type CaptureKey } from "../lib/captures";
+import { translate, type Language } from "../lib/site";
+
+interface Props {
+  name: CaptureKey;
+  lang: Language;
+  paired?: boolean;
+}
+const { name, lang, paired } = Astro.props;
+const t = translate(lang);
+---
+
+{themes.map(async (theme) => {
+  const item = capture(name, theme, lang);
+  if (!item.visible || (paired && !capture("cross-device", theme, lang).pairWithMobile)) return;
+  const id = `zoom-${name}-${theme}`;
+  const full = item.image && (await getImage({ src: item.image, format: "webp", quality: 95 }));
+  const widths = [...new Set([480, 800, 1080, 1440, 1920, 2560, item.width])].filter(
+    (width) => width <= item.width,
+  );
+  return (
+    <div class="preview" data-variant={theme} data-paired={paired}>
+      <button
+        data-dialog={id}
+        aria-haspopup="dialog"
+        aria-label={t("放大预览", "Enlarge preview") + " · " + item.alt}
+        style={`aspect-ratio: ${item.width} / ${item.height}`}
+      >
+        {item.image ? (
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={widths}
+            sizes={
+              name === "mobile"
+                ? "(max-width: 465px) 86vw, 400px"
+                : "(max-width: 760px) 87vw, min(81vw, 1600px)"
+            }
+            format="webp"
+            quality={95}
+            loading="lazy"
+          />
+        ) : (
+          <span class="placeholder">
+            <Photo size={38} />
+            {t("待补实拍", "Awaiting capture")}
+            <small>{item.name}</small>
+          </span>
+        )}
+      </button>
+      <dialog id={id} aria-label={item.alt}>
+        <button class="icon-button" data-close aria-label={t("关闭预览", "Close preview")}>
+          <X />
+        </button>
+        {full ? (
+          <button class="zoom" aria-pressed="false" aria-label={t("按原始尺寸查看", "View at original size")}>
+            <img data-original={full.src} width={item.width} height={item.height} alt={item.alt} />
+          </button>
+        ) : (
+          <div class="placeholder">
+            <Photo size={50} />
+            {t("待补实拍", "Awaiting capture")}
+            <small>{item.name}</small>
+          </div>
+        )}
+      </dialog>
+    </div>
+  );
+})}
+<script>
+  for (const original of document.querySelectorAll<HTMLImageElement>("img[data-original]")) {
+    const opener = original.closest(".preview")!.querySelector("button")!;
+    const zoom = original.closest("button")!;
+    const dialog = original.closest("dialog")!;
+    opener.addEventListener(
+      "click",
+      () => {
+        original.src = original.dataset.original!;
+      },
+      { once: true },
+    );
+    zoom.addEventListener("click", () => {
+      zoom.setAttribute("aria-pressed", String(zoom.getAttribute("aria-pressed") !== "true"));
+    });
+    dialog.addEventListener("close", () => {
+      zoom.setAttribute("aria-pressed", "false");
+      dialog.scrollTo(0, 0);
+    });
+  }
+</script>
+<style>
+  :global([data-theme="dark"]) [data-variant="light"],
+  :global([data-theme="light"]) [data-variant="dark"] {
+    display: none;
+  }
+  .preview > button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    cursor: zoom-in;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .preview > button img {
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    outline: 1px solid var(--line-strong);
+    outline-offset: -1px;
+  }
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    height: 100%;
+    padding: min(11vw, 180px) 8px 16px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--outline);
+    border-radius: inherit;
+    font-size: clamp(14px, 1.25vw, 20px);
+  }
+  .placeholder :global(svg) {
+    color: var(--accent);
+  }
+  small {
+    font: 0.8em var(--mono);
+    color: var(--muted);
+  }
+  dialog {
+    max-height: 94dvh;
+  }
+  dialog .icon-button {
+    position: fixed;
+    top: 3dvh;
+    right: 3vw;
+    z-index: 1;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 50%;
+  }
+  .zoom {
+    display: block;
+  }
+  dialog img {
+    max-height: 92dvh;
+    max-width: 92vw;
+    width: auto;
+    height: auto;
+    cursor: zoom-in;
+  }
+  .zoom[aria-pressed="true"] img {
+    max-height: none;
+    max-width: none;
+    cursor: zoom-out;
+  }
+  dialog .placeholder {
+    width: 90vw;
+    height: 84dvh;
+    justify-content: center;
+    padding-top: 0;
+    border: 0;
+  }
+  @media (max-width: 760px) {
+    .preview > button .placeholder {
+      justify-content: center;
+      padding: 10px;
+      gap: 6px;
+    }
+    .preview > button .placeholder :global(svg) {
+      width: 26px;
+      height: 26px;
+    }
+  }
+</style>

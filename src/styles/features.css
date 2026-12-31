@@ -1,0 +1,247 @@
+.features {
+  width: min(92.4%, 1700px);
+  margin: 50px auto;
+}
+.features h1 {
+  font-size: clamp(34px, 2.68vw, 46px);
+  line-height: 1.3;
+  margin-left: 6px;
+  letter-spacing: 0.02em;
+}
+.features h1 em {
+  font-style: normal;
+  color: var(--brand);
+}
+.features h1 span:last-child {
+  display: none;
+}
+.features-intro {
+  color: var(--text);
+  font-size: clamp(18px, 1.35vw, 23px);
+  margin: 6px 0 0 6px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+.guide {
+  margin-top: 54px;
+  display: grid;
+  grid-template-columns: max(22.7%, 256px) minmax(0, 1fr);
+  grid-template-rows: repeat(6, max-content) 1fr auto;
+  column-gap: 1.6vw;
+}
+.feature {
+  display: contents;
+}
+.feature-text {
+  grid-column: 1;
+  border-bottom: 1px solid var(--line);
+  margin: 0 5px;
+}
+.feature h2 {
+  font-size: clamp(17px, 1.2vw, 21px);
+}
+.feature h2 button {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  height: clamp(55px, 4.15vw, 70px);
+  padding: 0 10px 0 17px;
+  font-weight: 500;
+  text-align: left;
+}
+.feature h2 button:hover {
+  color: var(--accent);
+}
+.feature h2 svg:last-child {
+  margin-left: auto;
+}
+.feature .phone-icon {
+  display: none;
+}
+.current h2 button {
+  margin-inline: -5px;
+  width: calc(100% + 10px);
+  height: clamp(54px, 3.9vw, 66px);
+  padding: 0 15px 0 22px;
+  border-radius: 9px;
+  font-weight: 680;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.current h2 svg:first-child {
+  color: var(--accent);
+}
+.current h2 svg:last-child {
+  transform: rotate(180deg);
+}
+.feature:not(.current) :is(.feature-text p, .feature-demo) {
+  display: none;
+}
+.feature-text p {
+  min-height: clamp(74px, 4.85vw, 86px);
+  padding: 11px 8px 15px 14px;
+  color: var(--text);
+  font-size: clamp(16px, 1.1vw, 19px);
+  line-height: 1.65;
+}
+.feature-demo {
+  grid-column: 2;
+  grid-row: 1 / 8;
+}
+.current #cross-device {
+  display: flex;
+  gap: 1.5%;
+  align-items: start;
+}
+#cross-device .preview {
+  flex: 1;
+}
+#cross-device .preview[data-paired] {
+  flex: 0.294;
+}
+.feature-demo.grid::before {
+  inset: -70px -4.5%;
+  background-size:
+    45px 42px,
+    45px 42px,
+    100% 100%;
+}
+.explanation {
+  max-width: 660px;
+  margin: 6vw auto;
+  font-size: 21px;
+  line-height: 1.7;
+}
+.explanation h3 {
+  font-size: 34px;
+  margin-bottom: 14px;
+}
+.explanation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  margin-top: 1em;
+}
+[data-theme="dark"] .feature-demo:has([data-variant="dark"]) .explanation,
+[data-theme="light"] .feature-demo:has([data-variant="light"]) .explanation {
+  display: none;
+}
+.pager {
+  grid-column: 2;
+  grid-row: 8;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.pager span {
+  margin-right: 10px;
+}
+.pager button {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  width: 41px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.pager button:hover:not(:disabled) {
+  color: var(--accent);
+  background: var(--tint);
+}
+.pager button:disabled {
+  border-color: var(--outline);
+  opacity: 0.55;
+}
+@media (max-width: 1100px) {
+  .feature h2 button {
+    gap: 13px;
+  }
+  .feature-demo.grid::before {
+    inset-inline: -3%;
+  }
+  .explanation {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .features {
+    width: 89.6%;
+    margin-top: 7.35vw;
+  }
+  .features h1 {
+    font-size: clamp(30px, 8.2vw, 37px);
+  }
+  .features h1 span:first-child,
+  .features-intro,
+  .pager,
+  .explanation h3,
+  .feature-demo.grid::before {
+    display: none;
+  }
+  .features h1 span:last-child {
+    display: block;
+  }
+  .guide {
+    display: block;
+    margin-top: 6vw;
+  }
+  .feature {
+    display: block;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .feature-text {
+    border: none;
+    margin: 0;
+  }
+  .feature h2 {
+    font-size: clamp(17px, 4.8vw, 21px);
+  }
+  .feature h2 button {
+    gap: 18px;
+    height: clamp(51px, 13.6vw, 61px);
+  }
+  .feature:not(.current) h2 svg:last-child {
+    transform: rotate(-90deg);
+  }
+  .feature.current {
+    border: 1px solid var(--line-strong);
+    border-radius: 11px;
+    background: var(--panel);
+    margin-bottom: 7px;
+  }
+  .current h2 button {
+    background: #8bf7db;
+    border: 0;
+    color: var(--on-mint);
+    width: calc(100% + 2px);
+    margin: -1px;
+    font-size: 1.1em;
+  }
+  .feature .phone-icon {
+    display: block;
+  }
+  .feature .wide-icon {
+    display: none;
+  }
+  .feature-text p,
+  .explanation {
+    font-size: clamp(16px, 4.4vw, 19px);
+    padding: 0;
+    margin: 14px 0;
+    min-height: auto;
+  }
+  .feature-text p {
+    margin-inline: 5%;
+  }
+  .feature-demo {
+    margin: 0 5% 6%;
+  }
+  .explanation a {
+    margin-top: 0.5em;
+    min-height: 44px;
+  }
+}

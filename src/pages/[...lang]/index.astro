@@ -1,0 +1,205 @@
+---
+import { ArrowUpRight, ChevronDown, Download, Globe, Monitor, Smartphone } from "@lucide/astro";
+import Site from "../../layouts/Site.astro";
+import Preview from "../../components/Preview.astro";
+import ReleaseStatus from "../../components/ReleaseStatus.astro";
+import PlatformIcon from "../../components/PlatformIcon.astro";
+import { capture, themes } from "../../lib/captures";
+import { latest } from "../../lib/releases";
+import { packagesFor } from "../../lib/packages";
+import { locales, link, translate } from "../../lib/site";
+import "../../styles/home.css";
+
+export const getStaticPaths = locales;
+const { lang } = Astro.props;
+const t = translate(lang);
+const description = t(
+  "原生、轻量，随处可用的 AI 编程工作台。",
+  "A lightweight, native AI coding workspace, wherever you are.",
+);
+const installers = latest ? packagesFor(latest) : [];
+const web = import.meta.env.PUBLIC_WEB_URL;
+const platforms = [
+  { name: "desktop", label: "Desktop", Icon: Monitor },
+  { name: "web", label: "Web", Icon: Globe },
+  { name: "mobile", label: "Mobile", Icon: Smartphone },
+] as const;
+const available = platforms
+  .map((platform) => ({
+    ...platform,
+    variants: themes.filter((theme) => capture(platform.name, theme, lang).visible),
+  }))
+  .filter((platform) => platform.variants.length);
+---
+
+<Site {lang} page="home" title="ICE Code — One workspace. Every coding agent." {description}>
+  <div class="home">
+    <ReleaseStatus {lang} />
+    {latest && (
+      <a class="version" href={link(lang, "changelog")} title={latest.tag}>
+        <span class="dot" />
+        {latest.channel}
+        <span>{latest.version}</span>
+        <ArrowUpRight size={21} />
+      </a>
+    )}
+    <h1>
+      <strong>ICE</strong> Code
+    </h1>
+    <p class="slogan" lang="en">
+      One workspace. Every coding agent.
+    </p>
+    <p class="intro">{description}</p>
+    <div class="home-actions">
+      <a class="primary" id="center" href={link(lang, "download")}>
+        <Download />
+        {t("下载中心", "Downloads")}
+      </a>
+      {installers
+        .filter((item) => item.platform !== "server")
+        .map(({ platform, files }) => {
+          const os = platform === "windows" ? "Windows" : "Linux";
+          return (
+            <div class="primary split" hidden data-download={platform}>
+              <a href={files[0].url}>
+                <PlatformIcon {platform} solid size={26} />
+                {t(`下载 ${os} 版`, `Download for ${os}`)}
+              </a>
+              <details class="dropdown">
+                <summary aria-label={t("其他下载选项", "Other downloads")}>
+                  <ChevronDown size={22} />
+                </summary>
+                <div class="options">
+                  {installers.map((item) => (
+                    <a href={item.files[0].url}>
+                      <PlatformIcon platform={item.platform} size={21} />
+                      {item.label}
+                    </a>
+                  ))}
+                  <a href={link(lang, "download")}>
+                    <Download size={21} />
+                    {t("下载中心", "All downloads")}
+                  </a>
+                </div>
+              </details>
+            </div>
+          );
+        })}
+      {web && URL.canParse(web) && new URL(web).protocol === "https:" ? (
+        <a class="web-link" href={web}>
+          {t("打开 Web 版", "Open Web")}
+          <ArrowUpRight />
+        </a>
+      ) : (
+        <button class="web-link" disabled>
+          {t("Web 版暂未开放", "Web unavailable")}
+        </button>
+      )}
+    </div>
+    {available.length > 0 && (
+      <section class="showcase" aria-label={t("工作空间预览", "Workspace preview")}>
+        <div role="tablist" aria-label={t("平台", "Platform")}>
+          {available.map(({ name, label, Icon, variants }) => (
+            <button
+              role="tab"
+              id={name}
+              aria-controls={name + "-panel"}
+              aria-selected="false"
+              data-themes={variants.join(" ")}
+            >
+              <Icon size={24} />
+              {label}
+            </button>
+          ))}
+        </div>
+        <div class="home-stage grid">
+          {available.map(({ name }) => (
+            <div role="tabpanel" id={name + "-panel"} aria-labelledby={name} hidden>
+              <Preview {lang} name={name} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Site>
+<script>
+  import { desktopPlatform } from "../../lib/device";
+
+  const phone = matchMedia("(max-width: 760px)");
+  const downloads = document.querySelectorAll<HTMLElement>("[data-download]");
+  const center = document.getElementById("center")!;
+  function suggestPackage() {
+    const os = desktopPlatform();
+    center.hidden = false;
+    for (const item of downloads) {
+      item.hidden = item.dataset.download !== os;
+      if (!item.hidden) center.hidden = true;
+    }
+  }
+  suggestPackage();
+  phone.addEventListener("change", suggestPackage);
+
+  const showcase = document.querySelector<HTMLElement>(".showcase");
+  if (showcase) {
+    const tabs = Array.from(showcase.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    let userChoice: HTMLButtonElement | undefined;
+    function select(tab: HTMLButtonElement, remember = true) {
+      if (remember) userChoice = tab;
+      for (const item of tabs) {
+        const active = item === tab;
+        item.tabIndex = active ? 0 : -1;
+        item.setAttribute("aria-selected", String(active));
+        const panel = document.getElementById(item.id + "-panel")!;
+        panel.hidden = !active;
+        if (active) {
+          const theme = document.documentElement.dataset.theme;
+          const image = panel.querySelector<HTMLImageElement>(`[data-variant="${theme}"] > button img`);
+          if (image) {
+            image.fetchPriority = "high";
+            image.loading = "eager";
+          }
+        }
+      }
+    }
+    function updateTabs() {
+      const theme = document.documentElement.dataset.theme!;
+      for (const tab of tabs) tab.hidden = !tab.dataset.themes!.includes(theme);
+      const preferred = phone.matches ? "mobile" : "desktop";
+      const fallback =
+        tabs.find((tab) => tab.id === preferred && !tab.hidden) ?? tabs.find((tab) => !tab.hidden);
+      showcase!.hidden = !fallback;
+      if (fallback) select(userChoice && !userChoice.hidden ? userChoice : fallback, false);
+    }
+    updateTabs();
+    phone.addEventListener("change", updateTabs);
+    new MutationObserver(updateTabs).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const visible = tabs.filter((item) => !item.hidden);
+        let index = visible.indexOf(tab);
+        switch (event.key) {
+          case "Home":
+            index = 0;
+            break;
+          case "End":
+            index = visible.length - 1;
+            break;
+          case "ArrowLeft":
+            index--;
+            break;
+          case "ArrowRight":
+            index++;
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        const next = visible[(index + visible.length) % visible.length];
+        select(next);
+        next.focus();
+      });
+    }
+  }
+</script>

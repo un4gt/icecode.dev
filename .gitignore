@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.local/
+.env
+.env.*
+!.env.example
+.wrangler/
+.DS_Store
+ICE-Code-V2.1/
+ICE-Code-V2.1.zip
+/captures/

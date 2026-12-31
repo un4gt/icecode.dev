@@ -1,0 +1,7 @@
+---
+import Document from "../../../layouts/Document.astro";
+import { locales } from "../../../lib/site";
+export const getStaticPaths = locales;
+---
+
+<Document lang={Astro.props.lang} slug="start" />
