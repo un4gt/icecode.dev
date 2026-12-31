@@ -82,12 +82,19 @@ function highlightSection() {
   const bottom =
     window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const target = sections.findIndex((section) => section.matches(":target"));
-  const index = bottom ? (target >= active ? target : sections.length - 1) : Math.max(0, active);
+  let index = Math.max(0, active);
+  if (document.documentElement.scrollHeight <= innerHeight && target >= 0) {
+    // A short article fits without scrolling, so its hash identifies the selected section.
+    index = target;
+  } else if (bottom) {
+    index = target >= 0 && target >= active ? target : sections.length - 1;
+  }
   links.forEach((link, i) => {
     if (i === index) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }
 window.addEventListener("scroll", highlightSection, { passive: true });
+window.addEventListener("resize", highlightSection);
 window.addEventListener("hashchange", highlightSection);
 highlightSection();

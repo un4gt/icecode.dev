@@ -94,11 +94,14 @@ const features = [
     key: "cross-device",
     Icon: Smartphone,
     title: t("跨端访问", "Cross-device access"),
-    doc: "environments",
-    intro: t("在桌面端和浏览器中继续工作。", "Continue work on desktop and in your browser."),
+    doc: "web",
+    intro: t(
+      "用 Desktop 或独立 Server 创建的链接，在浏览器中继续工作。",
+      "Continue in your browser with a link from Desktop or a standalone Server.",
+    ),
     detail: t(
-      "在另一台设备上使用工作空间的授权链接，查看已分享环境中的项目和会话。",
-      "Use an authorized workspace link on another device to access projects and conversations in the shared environment.",
+      "在自己的 Desktop 或 Server 上创建访问链接，在另一台设备的浏览器中打开，继续处理项目和会话。",
+      "Create a link on your own Desktop or Server instance and open it in another device’s browser to continue working on your projects and conversations.",
     ),
   },
 ] as const;
@@ -122,13 +125,20 @@ const features = [
             <div class="feature-text">
               <h2>
                 <button aria-expanded={index === 0 ? "true" : "false"} aria-controls={key}>
-                  <Icon size={26} class="wide-icon" />
-                  <PhoneIcon size={26} class="phone-icon" />
+                  <Icon size={18} class="wide-icon" />
+                  <PhoneIcon size={18} class="phone-icon" />
                   {title}
-                  <ChevronDown size={22} />
+                  <ChevronDown size={16} />
                 </button>
               </h2>
-              <p>{intro}</p>
+              <p>
+                {intro}
+                {key === "cross-device" && (
+                  <a href={link(lang, "docs/" + doc)}>
+                    {t("Web 连接指南", "Web setup guide")} <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </p>
             </div>
             <div class="feature-demo grid" id={key}>
               <Preview name={key} {lang} />
@@ -136,9 +146,11 @@ const features = [
               <div class="explanation">
                 <h3>{title}</h3>
                 <p>{detail}</p>
-                <a href={link(lang, "docs/" + doc)}>
-                  {t("查看文档", "Read the docs")} <ArrowUpRight size={20} />
-                </a>
+                {key !== "cross-device" && (
+                  <a href={link(lang, "docs/" + doc)}>
+                    {t("查看文档", "Read the docs")} <ArrowUpRight size={18} />
+                  </a>
+                )}
               </div>
             </div>
           </section>
@@ -149,10 +161,10 @@ const features = [
           <b>01</b> / 06
         </span>
         <button disabled aria-label={t("上一项", "Previous feature")}>
-          <ArrowLeft size={20} />
+          <ArrowLeft size={18} />
         </button>
         <button aria-label={t("下一项", "Next feature")}>
-          <ArrowRight size={20} />
+          <ArrowRight size={18} />
         </button>
       </div>
     </div>

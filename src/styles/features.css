@@ -1,12 +1,11 @@
 .features {
   width: min(92.4%, 1700px);
-  margin: 50px auto;
+  margin: 36px auto var(--space-12);
 }
 .features h1 {
-  font-size: clamp(34px, 2.68vw, 46px);
-  line-height: 1.3;
-  margin-left: 6px;
-  letter-spacing: 0.02em;
+  font-size: var(--font-size-5xl);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 .features h1 em {
   font-style: normal;
@@ -17,13 +16,11 @@
 }
 .features-intro {
   color: var(--text);
-  font-size: clamp(18px, 1.35vw, 23px);
-  margin: 6px 0 0 6px;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size-lg);
+  margin-top: 6px;
 }
 .guide {
-  margin-top: 54px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: max(22.7%, 256px) minmax(0, 1fr);
   grid-template-rows: repeat(6, max-content) 1fr auto;
@@ -35,18 +32,20 @@
 .feature-text {
   grid-column: 1;
   border-bottom: 1px solid var(--line);
-  margin: 0 5px;
+}
+.feature + .feature .feature-text {
+  margin-top: 6px;
 }
 .feature h2 {
-  font-size: clamp(17px, 1.2vw, 21px);
+  font-size: var(--font-size-md);
 }
 .feature h2 button {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: var(--space-3);
   width: 100%;
-  height: clamp(55px, 4.15vw, 70px);
-  padding: 0 10px 0 17px;
+  min-height: 50px;
+  padding: var(--space-2) var(--space-3);
   font-weight: 500;
   text-align: left;
 }
@@ -60,12 +59,8 @@
   display: none;
 }
 .current h2 button {
-  margin-inline: -5px;
-  width: calc(100% + 10px);
-  height: clamp(54px, 3.9vw, 66px);
-  padding: 0 15px 0 22px;
-  border-radius: 9px;
-  font-weight: 680;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
   background: var(--tint);
   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
 }
@@ -79,11 +74,10 @@
   display: none;
 }
 .feature-text p {
-  min-height: clamp(74px, 4.85vw, 86px);
-  padding: 11px 8px 15px 14px;
+  padding: var(--space-3) var(--space-4);
   color: var(--text);
-  font-size: clamp(16px, 1.1vw, 19px);
-  line-height: 1.65;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 .feature-demo {
   grid-column: 2;
@@ -109,20 +103,32 @@
 }
 .explanation {
   max-width: 660px;
-  margin: 6vw auto;
-  font-size: 21px;
-  line-height: 1.7;
+  margin: var(--space-12) auto;
+  font-size: var(--font-size-md);
+  line-height: 1.65;
 }
 .explanation h3 {
-  font-size: 34px;
-  margin-bottom: 14px;
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-2);
 }
+.feature-text a,
 .explanation a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: var(--accent);
-  margin-top: 1em;
+  margin-top: var(--space-3);
+}
+.feature-text a {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-1);
+  min-height: var(--control-height-sm);
+  font-weight: 550;
+}
+.feature-text a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 [data-theme="dark"] .feature-demo:has([data-variant="dark"]) .explanation,
 [data-theme="light"] .feature-demo:has([data-variant="light"]) .explanation {
@@ -134,17 +140,19 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 14px;
-  margin-top: 24px;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--space-4);
 }
 .pager span {
-  margin-right: 10px;
+  margin-right: var(--space-2);
 }
 .pager button {
   border: 1px solid var(--accent);
-  border-radius: 8px;
-  width: 41px;
-  height: 36px;
+  border-radius: var(--radius-md);
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
   display: grid;
   place-items: center;
 }
@@ -156,24 +164,41 @@
   border-color: var(--outline);
   opacity: 0.55;
 }
-@media (max-width: 1100px) {
-  .feature h2 button {
-    gap: 13px;
+@media (max-width: 880px), (pointer: coarse) {
+  .feature-text a {
+    min-height: var(--touch-size);
   }
+  .pager button {
+    width: var(--touch-size);
+    height: var(--touch-size);
+  }
+}
+@media (max-width: 1279px), (max-height: 800px) {
+  .features {
+    margin-top: var(--space-8);
+  }
+  .features h1 {
+    font-size: var(--font-size-4xl);
+  }
+  .guide {
+    margin-top: var(--space-6);
+  }
+}
+@media (max-width: 1100px) {
   .feature-demo.grid::before {
     inset-inline: -3%;
   }
   .explanation {
-    padding-inline: 20px;
+    padding-inline: var(--space-5);
   }
 }
 @media (max-width: 760px) {
   .features {
     width: 89.6%;
-    margin-top: 7.35vw;
+    margin-top: var(--space-6);
   }
   .features h1 {
-    font-size: clamp(30px, 8.2vw, 37px);
+    font-size: 1.75rem;
   }
   .features h1 span:first-child,
   .features-intro,
@@ -187,7 +212,7 @@
   }
   .guide {
     display: block;
-    margin-top: 6vw;
+    margin-top: var(--space-4);
   }
   .feature {
     display: block;
@@ -195,23 +220,23 @@
   }
   .feature-text {
     border: none;
-    margin: 0;
-  }
-  .feature h2 {
-    font-size: clamp(17px, 4.8vw, 21px);
   }
   .feature h2 button {
-    gap: 18px;
-    height: clamp(51px, 13.6vw, 61px);
+    min-height: var(--space-12);
   }
   .feature:not(.current) h2 svg:last-child {
     transform: rotate(-90deg);
   }
   .feature.current {
     border: 1px solid var(--line-strong);
-    border-radius: 11px;
+    border-radius: var(--radius-lg);
     background: var(--panel);
-    margin-bottom: 7px;
+  }
+  .feature.current .feature-text {
+    margin: 0;
+  }
+  .feature + .current {
+    margin-top: 6px;
   }
   .current h2 button {
     background: #8bf7db;
@@ -219,7 +244,6 @@
     color: var(--on-mint);
     width: calc(100% + 2px);
     margin: -1px;
-    font-size: 1.1em;
   }
   .feature .phone-icon {
     display: block;
@@ -227,21 +251,17 @@
   .feature .wide-icon {
     display: none;
   }
-  .feature-text p,
-  .explanation {
-    font-size: clamp(16px, 4.4vw, 19px);
-    padding: 0;
-    margin: 14px 0;
-    min-height: auto;
-  }
   .feature-text p {
-    margin-inline: 5%;
+    padding-inline: 5%;
   }
   .feature-demo {
-    margin: 0 5% 6%;
+    margin: 0 5% var(--space-4);
+  }
+  .explanation {
+    margin-block: var(--space-3);
+    padding: 0;
   }
   .explanation a {
-    margin-top: 0.5em;
-    min-height: 44px;
+    min-height: var(--touch-size);
   }
 }

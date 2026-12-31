@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, ChevronDown, Download, Globe, Monitor, Smartphone } from "@lucide/astro";
+import { ArrowUpRight, BookOpen, ChevronDown, Download, Globe, Monitor, Smartphone } from "@lucide/astro";
 import Site from "../../layouts/Site.astro";
 import Preview from "../../components/Preview.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
@@ -18,7 +18,6 @@ const description = t(
   "A lightweight, native AI coding workspace, wherever you are.",
 );
 const installers = latest ? packagesFor(latest) : [];
-const web = import.meta.env.PUBLIC_WEB_URL;
 const platforms = [
   { name: "desktop", label: "Desktop", Icon: Monitor },
   { name: "web", label: "Web", Icon: Globe },
@@ -40,7 +39,7 @@ const available = platforms
         <span class="dot" />
         {latest.channel}
         <span>{latest.version}</span>
-        <ArrowUpRight size={21} />
+        <ArrowUpRight size={14} />
       </a>
     )}
     <h1>
@@ -52,7 +51,7 @@ const available = platforms
     <p class="intro">{description}</p>
     <div class="home-actions">
       <a class="primary" id="center" href={link(lang, "download")}>
-        <Download />
+        <Download size={18} />
         {t("下载中心", "Downloads")}
       </a>
       {installers
@@ -62,22 +61,22 @@ const available = platforms
           return (
             <div class="primary split" hidden data-download={platform}>
               <a href={files[0].url}>
-                <PlatformIcon {platform} solid size={26} />
+                <PlatformIcon {platform} solid size={18} />
                 {t(`下载 ${os} 版`, `Download for ${os}`)}
               </a>
               <details class="dropdown">
                 <summary aria-label={t("其他下载选项", "Other downloads")}>
-                  <ChevronDown size={22} />
+                  <ChevronDown size={16} />
                 </summary>
                 <div class="options">
                   {installers.map((item) => (
                     <a href={item.files[0].url}>
-                      <PlatformIcon platform={item.platform} size={21} />
+                      <PlatformIcon platform={item.platform} size={16} />
                       {item.label}
                     </a>
                   ))}
                   <a href={link(lang, "download")}>
-                    <Download size={21} />
+                    <Download size={16} />
                     {t("下载中心", "All downloads")}
                   </a>
                 </div>
@@ -85,16 +84,10 @@ const available = platforms
             </div>
           );
         })}
-      {web && URL.canParse(web) && new URL(web).protocol === "https:" ? (
-        <a class="web-link" href={web}>
-          {t("打开 Web 版", "Open Web")}
-          <ArrowUpRight />
-        </a>
-      ) : (
-        <button class="web-link" disabled>
-          {t("Web 版暂未开放", "Web unavailable")}
-        </button>
-      )}
+      <a class="web-link" href={link(lang, "docs/web")}>
+        <BookOpen size={16} />
+        {t("Web 连接指南", "Web setup guide")}
+      </a>
     </div>
     {available.length > 0 && (
       <section class="showcase" aria-label={t("工作空间预览", "Workspace preview")}>
@@ -107,7 +100,7 @@ const available = platforms
               aria-selected="false"
               data-themes={variants.join(" ")}
             >
-              <Icon size={24} />
+              <Icon size={17} />
               {label}
             </button>
           ))}

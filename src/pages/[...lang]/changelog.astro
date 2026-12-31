@@ -25,7 +25,7 @@ const search = t("搜索版本", "Search versions");
       </div>
       {!!releases.length && (
         <label>
-          <Search size={26} />
+          <Search size={16} />
           <input type="search" aria-label={search} placeholder={search} />
         </label>
       )}
@@ -50,7 +50,7 @@ const search = t("搜索版本", "Search versions");
                   <span>{release.channel}</span>
                 </span>
                 <code>{release.tag}</code>
-                <ChevronDown size={26} />
+                <ChevronDown size={18} />
               </summary>
               <div class="log-content">
                 {!!release.notes.length && (
@@ -63,28 +63,28 @@ const search = t("搜索版本", "Search versions");
                 <div class="log-downloads">
                   {files.map(({ label, platform, files }) => (
                     <a href={files[0].url} title={files[0].name}>
-                      <PlatformIcon {platform} solid />
-                      {label} <Download size={26} />
+                      <PlatformIcon {platform} size={18} solid />
+                      {label} <Download size={16} />
                     </a>
                   ))}
                 </div>
                 <div class="log-links">
                   <a href={release.url}>
                     {t("查看发行说明", "Release notes")}
-                    <ArrowUpRight />
+                    <ArrowUpRight size={16} />
                   </a>
                   {release.mirror && (
                     <a href={release.mirror}>
                       {t("CNB 国内镜像", "CNB mirror")}
-                      <ArrowUpRight />
+                      <ArrowUpRight size={16} />
                     </a>
                   )}
                 </div>
                 {!!files.length && (
                   <details class="mobile-files">
                     <summary>
-                      <Download size={20} />
-                      {t("下载此版本", "Download this release")} <ChevronDown size={20} />
+                      <Download size={16} />
+                      {t("下载此版本", "Download this release")} <ChevronDown size={16} />
                     </summary>
                     {files.map(({ label, files }) => (
                       <a href={files[0].url}>

@@ -1,41 +1,39 @@
 .changelog {
-  width: min(90.2%, 1670px);
-  margin: clamp(42px, 3.6vw, 62px) auto;
-  font-size: clamp(17px, 1.27vw, 22px);
+  width: min(90.2%, 1200px);
+  margin: 36px auto var(--space-12);
 }
 .log-header {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  margin-bottom: 46px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 .log-header p {
   color: var(--text);
-  letter-spacing: 0.06em;
-  line-height: 1.5;
+  font-size: var(--font-size-md);
 }
 .log-header h1 {
-  margin-top: 10px;
-  font-size: 2.44em;
-  letter-spacing: 0.025em;
-  line-height: 1.2;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-5xl);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .log-header label {
   display: flex;
   align-items: center;
   border: 1px solid var(--outline);
-  border-radius: 11px;
-  width: min(370px, 34%);
-  gap: 20px;
-  height: 56px;
-  margin-bottom: 5px;
-  padding-inline: 19px;
+  border-radius: var(--radius-lg);
+  width: min(264px, 36%);
+  gap: var(--space-2);
+  min-height: var(--control-height-md);
+  margin-bottom: var(--space-1);
+  padding-inline: var(--space-3);
   background: var(--panel);
 }
 .log-header input {
   flex: auto;
   width: 0;
-  height: 44px;
   background: none;
   border: none;
   outline: none;
@@ -49,43 +47,43 @@
   outline: 1px solid var(--accent);
 }
 .timeline {
-  margin-left: 0.85em;
+  margin-left: var(--space-2);
 }
 .timeline article {
   position: relative;
   display: grid;
   grid-template-columns: 18.1% minmax(0, 1fr);
-  margin-left: 2.15em;
+  margin-left: var(--space-6);
   border-bottom: 1px solid var(--line-strong);
-  padding: 26px 0 28px;
-  --offset: 2.27em;
+  padding: var(--space-4) 0;
+  --offset: 30px;
 }
 .timeline article:nth-child(1 of :not([hidden])) {
   padding-top: 0;
-  --offset: 1.04em;
+  --offset: 14px;
 }
 .timeline article::before,
 .timeline article::after {
   position: absolute;
   content: "";
-  left: -2.15em;
+  left: -24px;
   top: var(--offset);
 }
 .timeline article::before {
   width: 1px;
-  height: calc(100% + 2px);
+  height: calc(100% + 1px);
   background: var(--accent);
   opacity: 0.8;
 }
 .timeline article:nth-child(1 of :not([hidden]))::before {
-  height: calc(100% + 28px);
+  height: calc(100% + 17px);
 }
 .timeline article:nth-last-child(1 of :not([hidden]))::before {
   display: none;
 }
 .timeline article::after {
-  width: 0.59em;
-  height: 0.59em;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--mint);
   transform: translate(-45%, -50%);
@@ -94,37 +92,38 @@
   background: var(--brand);
 }
 .timeline time {
-  font: 450 1.09em/1.9 var(--mono);
-  letter-spacing: 0.05em;
+  align-self: start;
+  font: 450 var(--font-size-base)/28px var(--mono);
 }
 .timeline article > details > summary {
   position: relative;
-  padding-right: 48px;
+  padding-right: var(--space-8);
 }
 .log-version {
   display: flex;
   align-items: center;
-  gap: 24px;
-  font: 700 1.55em/1.24 var(--display);
+  gap: var(--space-3);
+  font: 650 1.375rem/28px var(--display);
+  letter-spacing: -0.02em;
 }
 .log-version span {
   background: var(--mint);
   color: var(--on-mint);
-  font: 620 0.56em/1.28 var(--sans);
-  padding: 4px 14px;
-  border-radius: 9px;
+  font: 600 var(--font-size-xs)/22px var(--sans);
+  letter-spacing: 0;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-md);
 }
 .timeline code {
   display: block;
-  font: 400 0.94em/1.5 var(--mono);
-  margin-top: 3px;
-  letter-spacing: 0.03em;
+  font: var(--font-size-sm)/20px var(--mono);
+  margin-top: 2px;
   overflow-wrap: anywhere;
 }
 .timeline article > details > summary svg {
   position: absolute;
-  top: 10px;
-  right: 7px;
+  top: 5px;
+  right: var(--space-1);
   transform: rotate(-90deg);
 }
 .timeline article > details[open] > summary svg,
@@ -134,12 +133,9 @@
 .timeline summary:hover {
   color: var(--accent);
 }
-.log-content {
-  padding-bottom: 10px;
-}
 .log-content ul {
-  padding-left: 1.2em;
-  margin-top: 20px;
+  padding-left: var(--space-5);
+  margin-top: var(--space-3);
   color: var(--text);
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -152,84 +148,71 @@
   align-items: center;
 }
 .log-downloads {
-  gap: min(2vw, 34px);
-  margin: 30px 0 23px;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-2);
 }
 .log-downloads a {
-  width: min(28%, 305px);
-  gap: 1.16vw;
-  padding: 0 1.5vw 0 1.85vw;
-  height: 60px;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  min-height: var(--control-height-md);
   border: 1px solid var(--outline);
-  border-radius: 11px;
-  font-size: 0.94em;
+  border-radius: var(--radius-md);
   font-weight: 500;
-}
-.log-downloads a:first-child {
-  width: min(30%, 316px);
 }
 .log-downloads a:hover {
   background: var(--tint);
   border-color: var(--accent);
 }
 .log-downloads svg:last-child {
-  margin-left: auto;
+  margin-left: var(--space-2);
 }
 .log-links {
   color: var(--accent);
   font-weight: 500;
-  letter-spacing: 0.045em;
 }
 .log-links a {
-  gap: 7px;
-  min-height: 44px;
+  gap: 6px;
+  min-height: var(--control-height-sm);
 }
 .log-links a:hover {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
 }
 .log-links a + a::before {
   content: "";
-  height: 28px;
+  height: 16px;
   border-left: 1px solid var(--line-strong);
-  margin: 0 28px 0 34px;
+  margin: 0 10px 0 var(--space-4);
 }
 .mobile-files {
   display: none;
 }
-@media (max-width: 1180px) {
+@media (max-width: 920px) {
   .timeline article {
-    grid-template-columns: max(170px, 19%) minmax(0, 1fr);
-  }
-  .log-downloads {
-    gap: 12px;
+    grid-template-columns: 128px minmax(0, 1fr);
   }
   .log-downloads a {
-    flex: 1;
-    padding: 0 10px;
-    gap: 8px;
+    padding-inline: var(--space-2);
   }
-  .log-downloads svg {
-    width: 22px;
+  .log-downloads svg:last-child {
+    margin-left: 0;
   }
 }
-@media (max-width: 920px) {
-  .log-downloads a {
-    font-size: 0.85em;
-  }
-  .log-downloads svg:first-child {
-    display: none;
+@media (max-width: 760px), (pointer: coarse) {
+  .log-header label,
+  .log-downloads a,
+  .log-links a {
+    min-height: var(--touch-size);
   }
 }
 @media (max-width: 760px) {
   .changelog {
-    margin-top: 7.35vw;
-    width: 88.4%;
-    font-size: clamp(16px, 4.6vw, 20px);
+    margin-top: var(--space-6);
+    width: calc(100% - 2 * var(--space-4));
   }
   .log-header {
     display: block;
-    margin-bottom: 22px;
+    margin-bottom: var(--space-5);
   }
   .log-header p,
   .log-downloads,
@@ -238,102 +221,90 @@
     display: none;
   }
   .log-header h1 {
-    font-size: clamp(30px, 8.2vw, 37px);
+    font-size: 1.75rem;
   }
   .log-header label {
-    margin: 6vw 0 0;
+    margin: var(--space-4) 0 0;
     width: 100%;
-    height: clamp(48px, 12.4vw, 56px);
-    padding-inline: 15px;
-    gap: 14px;
-    border-radius: 9px;
+  }
+  .log-header input {
+    font-size: var(--font-size-lg);
   }
   .timeline article {
     display: block;
-    margin-left: 1.2em;
+    margin-left: var(--space-4);
     border: 0;
-    padding: 0 0 24px;
+    padding: 0 0 var(--space-4);
   }
   .timeline article::after,
   .timeline article::before {
-    left: -1.2em;
-    top: 0.75em;
+    left: -16px;
+    top: 10px;
   }
   .timeline article::before {
     background: var(--outline);
   }
   .timeline article::after {
-    width: 0.78em;
-    height: 0.78em;
-    box-shadow: 0 0 0 5px var(--bg);
+    box-shadow: 0 0 0 4px var(--bg);
   }
   .timeline article:nth-child(1 of :not([hidden]))::before {
     height: 100%;
   }
   .timeline time {
-    font: 500 1em/1.5 var(--sans);
-    letter-spacing: 0;
+    font: 500 var(--font-size-sm)/20px var(--sans);
   }
   .timeline article > details {
-    margin-top: 10px;
+    margin-top: var(--space-2);
     border: 1px solid var(--outline);
     background: var(--panel);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
   }
   .timeline article > details[open] {
     background: var(--tint);
     border-color: var(--accent);
   }
   .timeline article > details > summary {
-    padding: 12px 16px;
+    padding: 10px var(--space-3);
+    min-height: var(--touch-size);
   }
   .timeline article > details > summary svg {
-    top: 12px;
-    right: 11px;
+    top: var(--space-3);
+    right: var(--space-3);
     transform: none;
   }
   .log-version {
-    font-size: 1.09em;
-    gap: 0.38em;
-    letter-spacing: -0.03em;
-    margin-right: 16px;
+    font-size: var(--font-size-lg);
+    line-height: 24px;
+    gap: 6px;
+    margin-right: var(--space-6);
     flex-wrap: wrap;
   }
   .log-version span {
     background: none;
     color: inherit;
     font: inherit;
-    border: none;
     padding: 0;
   }
   .timeline code {
     color: var(--text);
-    margin-top: 11px;
-    font-size: 0.8em;
-    letter-spacing: 0;
+    margin-top: var(--space-1);
   }
   .log-content {
-    padding: 0 15px 6px;
+    padding: 0 var(--space-3) var(--space-1);
   }
   .log-content ul {
-    font-size: 0.9em;
     margin: 0 0 6px;
   }
-  .log-links {
+  .log-links,
+  .mobile-files {
     display: block;
   }
-  .mobile-files,
-  .log-links a {
-    display: block;
-    font-size: 0.92em;
-  }
-  .log-links a,
   .mobile-files summary,
   .mobile-files a {
     display: flex;
-    gap: 9px;
+    gap: var(--space-2);
     align-items: center;
-    min-height: 44px;
+    min-height: var(--touch-size);
   }
   .mobile-files summary {
     color: var(--accent);

@@ -38,10 +38,10 @@ const index = docs.flatMap((doc) => {
     <aside class="directory">
       <button aria-controls="doc-menu" aria-expanded="false" class="index-button">
         {t("文档目录", "Contents")}
-        <ChevronDown />
+        <ChevronDown size={16} />
       </button>
       <button class="search-button" data-dialog="doc-search" aria-haspopup="dialog" aria-label={search}>
-        <Search size={21} />
+        <Search size={16} />
         <span>{search}</span>
         <kbd>Ctrl K</kbd>
       </button>
@@ -53,7 +53,7 @@ const index = docs.flatMap((doc) => {
               .filter((doc) => doc.group === group)
               .map(({ slug: id, href, title, icon: Icon }) => (
                 <a href={href} aria-current={slug === id ? "page" : undefined}>
-                  <Icon size={26} />
+                  <Icon size={16} />
                   {title}
                 </a>
               ))}
@@ -82,18 +82,18 @@ const index = docs.flatMap((doc) => {
         ))}
       </nav>
       <a class="feedback" href={repository + "/issues"}>
-        <Github size={22} />
-        {t("GitHub 反馈", "GitHub Issues")} <ArrowUpRight size={21} />
+        <Github size={16} />
+        {t("GitHub 反馈", "GitHub Issues")} <ArrowUpRight size={16} />
       </a>
     </aside>
   </div>
   <dialog id="doc-search" aria-label={search}>
     <div class="search-panel">
       <div class="search-input">
-        <Search />
+        <Search size={18} />
         <input type="search" placeholder={search} aria-label={search} />
         <button class="icon-button" data-close aria-label={t("关闭搜索", "Close search")}>
-          <X size={22} />
+          <X size={16} />
         </button>
       </div>
       <div class="search-results">
@@ -109,14 +109,14 @@ const index = docs.flatMap((doc) => {
     </div>
   </dialog>
   <template id="example-controls">
-    <MessageSquare size={22} />
+    <MessageSquare size={16} />
     <button
       class="icon-button"
       title={t("复制示例", "Copy example")}
       aria-label={t("复制示例", "Copy example")}
     >
-      <Copy size={22} />
-      <Check size={22} />
+      <Copy size={16} />
+      <Check size={16} />
     </button>
   </template>
   <span

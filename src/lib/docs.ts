@@ -1,5 +1,5 @@
 import type { MarkdownInstance } from "astro";
-import { Bot, CodeXml, Download, Layers, Monitor, SquarePlus, Terminal, Zap } from "@lucide/astro";
+import { Bot, CodeXml, Download, Globe, Layers, Monitor, SquarePlus, Terminal, Zap } from "@lucide/astro";
 import { link, translate, type Language } from "./site";
 
 const entries = import.meta.glob<MarkdownInstance<{ title: string; description: string }>>("../docs/*/*.md", {
@@ -9,6 +9,7 @@ const entries = import.meta.glob<MarkdownInstance<{ title: string; description: 
 export const pages = [
   { slug: "start", icon: Zap, group: 0 },
   { slug: "install", icon: Download, group: 0 },
+  { slug: "web", icon: Globe, group: 0 },
   { slug: "sessions", icon: SquarePlus, group: 0 },
   { slug: "agents", icon: Bot, group: 1 },
   { slug: "review", icon: CodeXml, group: 1 },

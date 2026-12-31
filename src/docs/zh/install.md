@@ -30,3 +30,5 @@ description: 获取安装包，核对文件并启动桌面端。
 独立服务端归档内含 Web 前端。部署前请查阅发行文档，确认运行环境和数据目录。升级前停止服务端进程并备份工作区。
 
 [查看发行文档 ↗](https://github.com/un4gt/ice-code/blob/main/RELEASE.md)
+
+[Web 连接指南 ↗](/docs/web/)

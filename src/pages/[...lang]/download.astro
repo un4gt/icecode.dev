@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Download, ChevronDown, CircleAlert, ShieldCheck } from "@lucide/astro";
+import { ArrowUpRight, Check, Download, ChevronDown, CircleAlert, ShieldCheck } from "@lucide/astro";
 import Site from "../../layouts/Site.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
@@ -40,7 +40,7 @@ const installers = latest ? packagesFor(latest) : [];
           </span>
           <a href={link(lang, "changelog")}>
             {t("更新日志", "Changelog")}
-            <ArrowUpRight size={28} />
+            <ArrowUpRight size={18} />
           </a>
           <a class="short-tag" href={link(lang, "changelog")} title={latest.tag}>
             {latest.version} · {latest.channel}
@@ -50,13 +50,13 @@ const installers = latest ? packagesFor(latest) : [];
           .filter((item) => item.platform !== "server")
           .map(({ platform, label, files }) => (
             <div class="recommendation" data-platform={platform} hidden>
-              <PlatformIcon {platform} size={56} />
+              <PlatformIcon {platform} size={36} />
               <div>
                 <b>{label}</b>
                 <code>{files[0].name}</code>
               </div>
               <a class="primary" href={files[0].url}>
-                <Download size={28} />
+                <Download size={18} />
                 {t("下载 " + label.split(" ")[0] + " 版", "Download for " + label.split(" ")[0])}
               </a>
             </div>
@@ -72,31 +72,38 @@ const installers = latest ? packagesFor(latest) : [];
             {installers.map(({ platform, label, files }) => (
               <section class="row platform">
                 <h3>
-                  <PlatformIcon {platform} size={35} />
+                  <PlatformIcon {platform} size={20} />
                   {label}
                 </h3>
                 <div class="filename">
-                  <code>{files[0].name}</code>
-                  {files.length > 1 && (
-                    <>
-                      <ChevronDown size={20} />
-                      <select aria-label={label + " " + t("安装文件", "installer")}>
-                        {files.map((file) => (
-                          <option value={file.name}>{file.name}</option>
+                  {files.length > 1 ? (
+                    <details class="dropdown" aria-label={label + " " + t("安装文件", "installer")}>
+                      <summary>
+                        <code>{files[0].name}</code>
+                        <ChevronDown size={16} />
+                      </summary>
+                      <div class="options">
+                        {files.map((file, index) => (
+                          <button type="button" value={file.name} aria-pressed={index === 0}>
+                            <code>{file.name}</code>
+                            <Check size={16} aria-hidden="true" />
+                          </button>
                         ))}
-                      </select>
-                    </>
+                      </div>
+                    </details>
+                  ) : (
+                    <code>{files[0].name}</code>
                   )}
                 </div>
                 <div class="sources">
                   {files.map((file, index) => (
                     <div hidden={index !== 0}>
                       <a href={file.url} title={file.name}>
-                        GitHub <Download size={20} />
+                        GitHub <Download size={16} />
                       </a>
                       {file.mirror && (
                         <a href={file.mirror} title={file.name}>
-                          {t("CNB 国内镜像", "CNB mirror")} <Download size={20} />
+                          {t("CNB 国内镜像", "CNB mirror")} <Download size={16} />
                         </a>
                       )}
                     </div>
@@ -115,12 +122,12 @@ const installers = latest ? packagesFor(latest) : [];
         <div class="checksum">
           {latest.checksums && (
             <a href={latest.checksums.url}>
-              <ShieldCheck size={28} /> {latest.checksums.name} <Download size={20} />
+              <ShieldCheck size={18} /> {latest.checksums.name} <Download size={16} />
             </a>
           )}
           {latest.channel !== "Stable" && (
             <p>
-              <CircleAlert size={23} />
+              <CircleAlert size={16} />
               {latest.channel}{" "}
               {t(
                 "为预览版本，可能存在尚未发现的问题。",
@@ -143,16 +150,25 @@ const installers = latest ? packagesFor(latest) : [];
   }
   recommend();
   matchMedia("(max-width: 760px)").addEventListener("change", recommend);
-  for (const selector of document.querySelectorAll<HTMLSelectElement>(".filename select")) {
-    const row = selector.closest(".platform")!;
-    const filename = row.querySelector("code")!;
-    function changePackage() {
-      filename.textContent = selector.value;
-      row.querySelectorAll<HTMLElement>(".sources > div").forEach((sources, index) => {
-        sources.hidden = selector.selectedIndex !== index;
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>(".filename .dropdown")) {
+    const filename = menu.querySelector("summary code")!;
+    const options = menu.querySelector<HTMLElement>(".options")!;
+    const buttons = options.querySelectorAll("button");
+    const sources = menu.closest(".platform")!.querySelectorAll<HTMLElement>(".sources > div");
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        filename.textContent = button.value;
+        buttons.forEach((item, i) => {
+          item.setAttribute("aria-pressed", String(i === index));
+          sources[i].hidden = i !== index;
+        });
       });
-    }
-    selector.addEventListener("change", changePackage);
-    changePackage();
+    });
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      const { top, bottom } = menu.getBoundingClientRect();
+      const below = window.innerHeight - bottom;
+      menu.classList.toggle("opens-above", below < options.offsetHeight + 12 && top > below);
+    });
   }
 </script>

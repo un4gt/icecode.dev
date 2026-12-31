@@ -24,7 +24,7 @@ const themes = [
 <header class:list={{ inner: page !== "home" }}>
   <div class="bar">
     <a href={link(lang)} class="brand">
-      <img src="/apple-touch-icon.png" width="46" height="46" alt="" />
+      <img src="/apple-touch-icon.png" width="32" height="32" alt="" />
       <span>
         <strong>ICE</strong> Code
       </span>
@@ -38,16 +38,16 @@ const themes = [
     </nav>
     <div class="actions">
       <a class="icon-button github" href={repository} aria-label="GitHub">
-        <Github />
+        <Github size={20} />
       </a>
       <details class="dropdown language">
         <summary aria-label={t("语言", "Language")}>
-          <Globe size={23} /> {t("简中", "EN")} <ChevronDown size={20} />
+          <Globe size={18} /> {t("简中", "EN")} <ChevronDown size={16} />
         </summary>
         <div class="options">
           {languages.map(({ code, name }) => (
             <a href={link(code, path)} data-language={code} lang={code}>
-              {name} {lang === code && <Check size={17} />}
+              {name} {lang === code && <Check size={16} />}
             </a>
           ))}
         </div>
@@ -55,19 +55,19 @@ const themes = [
       <details class="dropdown theme">
         <summary class="icon-button" aria-label={t("切换主题", "Change theme")}>
           <span class="day">
-            <Sun size={28} />
+            <Sun size={20} />
           </span>
           <span class="night">
-            <Moon size={30} />
+            <Moon size={20} />
           </span>
         </summary>
         <div class="options">
           {themes.map(({ key, label, Icon }) => (
             <button data-theme-choice={key}>
-              <Icon size={20} />
+              <Icon size={16} />
               {label}
               <i>
-                <Check size={17} />
+                <Check size={16} />
               </i>
             </button>
           ))}
@@ -79,7 +79,7 @@ const themes = [
         aria-haspopup="dialog"
         aria-label={t("打开菜单", "Open menu")}
       >
-        <Menu size={26} />
+        <Menu size={20} />
       </button>
     </div>
   </div>
@@ -87,7 +87,7 @@ const themes = [
 <dialog id="mobile-menu" aria-label={t("导航", "Navigation")}>
   <div class="menu-inner">
     <button data-close class="icon-button" aria-label={t("关闭菜单", "Close menu")}>
-      <X />
+      <X size={20} />
     </button>
     <nav>
       {Object.entries(navigation).map(([key, label]) => (
@@ -125,64 +125,66 @@ const themes = [
   }
   .bar {
     width: min(90.6%, 1720px);
-    height: 59px;
+    min-height: 51px;
     margin: auto;
-    font-size: clamp(16px, 1.22vw, 20px);
     font-weight: 500;
   }
   .brand {
-    gap: 17px;
-    font: 480 27px/1 var(--display);
+    gap: 9px;
+    font: 500 var(--font-size-2xl)/1.25 var(--display);
     letter-spacing: -0.035em;
+    white-space: nowrap;
   }
   .brand strong {
-    font-weight: 820;
+    font-weight: 800;
     letter-spacing: -0.025em;
   }
   .brand img {
-    width: 49px;
-    height: 45px;
+    width: 32px;
+    height: 32px;
   }
   .bar nav {
-    margin-left: 4.36vw;
-    gap: clamp(30px, 3.28vw, 55px);
-    height: 100%;
+    margin-left: var(--space-12);
+    gap: 30px;
+    align-self: stretch;
   }
   .bar nav a {
     display: grid;
-    height: 100%;
+    align-self: stretch;
     align-items: center;
     position: relative;
+    outline-offset: -2px;
   }
   .bar nav a[aria-current] {
-    font-weight: 650;
+    font-weight: 600;
   }
   .bar nav a[aria-current]::after {
     content: "";
     position: absolute;
-    inset: auto -10px -1px;
-    height: 4px;
+    inset: auto -6px -1px;
+    height: 2px;
     background: var(--accent);
     border-radius: 2px 2px 0 0;
   }
   .actions {
     margin-left: auto;
-    margin-right: -9px;
-    gap: clamp(12px, 1.38vw, 23px);
+    gap: 14px;
   }
   .language summary {
-    gap: 12px;
-    min-height: 44px;
+    gap: 6px;
+    min-height: var(--control-height-sm);
   }
   .language summary::before,
   .language summary::after {
     content: "";
-    height: 29px;
+    height: var(--icon-lg);
     border-left: 1px solid var(--line-strong);
-    margin: 0 21px 0 0;
+  }
+  .language summary::before {
+    margin-right: var(--space-2);
   }
   .language summary::after {
-    margin: 0 0 0 19px;
+    margin-left: var(--space-2);
   }
   .day,
   .night {
@@ -202,7 +204,7 @@ const themes = [
     color: var(--accent);
   }
   .theme .options {
-    min-width: 168px;
+    min-width: 148px;
   }
   .language .options a {
     justify-content: space-between;
@@ -219,13 +221,13 @@ const themes = [
     border-radius: 0 0 0 18px;
   }
   .menu-inner {
-    padding: 10px 22px 18px;
+    padding: var(--space-1) var(--space-5) var(--space-4);
   }
   .menu-inner button {
     margin-left: auto;
   }
   .menu-inner a {
-    min-height: 50px;
+    min-height: var(--touch-size);
     display: flex;
     gap: 8px;
     align-items: center;
@@ -238,32 +240,15 @@ const themes = [
     justify-content: space-between;
     margin-top: 5px;
   }
-  @media (max-width: 1110px) {
-    .brand {
-      font-size: 23px;
-      gap: 10px;
-      min-height: 44px;
-    }
-    .brand img {
-      width: 40px;
-      height: 40px;
-    }
+  @media (max-width: 1023px) {
     .bar nav {
-      margin-left: 3vw;
-      gap: 2.4vw;
-    }
-    .language summary {
-      gap: 6px;
-    }
-    .language summary::before,
-    .language summary::after {
-      margin: 0;
+      margin-left: var(--space-10);
+      gap: 28px;
     }
   }
   @media (max-width: 880px) {
     .bar {
-      width: 87.4%;
-      height: 58px;
+      width: calc(100% - 2 * var(--space-4));
     }
     .bar nav,
     .actions .github,
@@ -274,56 +259,15 @@ const themes = [
       display: flex;
     }
     .brand {
-      font-size: 21px;
-      gap: 10px;
+      min-height: var(--touch-size);
+      font-size: var(--font-size-xl);
     }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
     }
     .actions {
-      gap: 10px;
-    }
-  }
-  @media (max-width: 600px) {
-    .bar {
-      height: clamp(50px, 13vw, 58px);
-    }
-    .inner .bar {
-      height: clamp(54px, 15vw, 65px);
-    }
-    .inner .brand {
-      font-size: clamp(20px, 5.8vw, 25px);
-      gap: 12px;
-    }
-    .inner .brand img {
-      width: clamp(36px, 10vw, 42px);
-    }
-    .inner .actions {
-      gap: 3.3vw;
-    }
-    .inner .icon-button :global(svg) {
-      width: 29px;
-      height: 29px;
-    }
-    .brand {
-      font-size: clamp(18px, 4.85vw, 22px);
-    }
-    .brand img {
-      width: clamp(34px, 9vw, 40px);
-      height: auto;
-    }
-    .actions {
-      gap: 4px;
-    }
-    .theme :global(svg),
-    .menu :global(svg) {
-      width: 25px;
-      height: 25px;
-    }
-    .theme .options :global(svg) {
-      width: 19px;
-      height: 19px;
+      gap: var(--space-1);
     }
   }
 </style>

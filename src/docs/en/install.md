@@ -30,3 +30,5 @@ For AppImage, grant execute permission and start the app. For DEB, RPM or Arch p
 The standalone server archive includes the web client. Check the release guide for environment and data directory details. Stop the server and back up the workspace before upgrading.
 
 [Read the release guide ↗](https://github.com/un4gt/ice-code/blob/main/RELEASE.md)
+
+[Web setup guide ↗](/en/docs/web/)
