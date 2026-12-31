@@ -9,7 +9,7 @@ const descriptions = {
   review: ["文件的 Git 差异", "Git diff for a changed file"],
   terminal: ["项目终端与 Git 状态", "Project terminal and Git status"],
   environments: ["选择工作环境", "Choosing a development environment"],
-  mcp: ["MCP 工具与连接状态", "MCP tools and connection status"],
+  mcp: ["Playwright MCP 工具调用与结果", "Playwright MCP tool calls and results"],
   "cross-device": ["跨端查看同一项任务", "Following the same task across devices"],
 } as const;
 
