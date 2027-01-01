@@ -1,7 +1,8 @@
-export function desktopPlatform() {
+export function downloadPlatform() {
+  if (/Android/i.test(navigator.userAgent)) return "android";
   if (
     matchMedia("(max-width: 760px)").matches ||
-    /Android|Mobile|iPad|CrOS|ARM|aarch64|i[3-6]86|WOW32/i.test(navigator.userAgent)
+    /Mobile|iPad|CrOS|ARM|aarch64|i[3-6]86|WOW32/i.test(navigator.userAgent)
   ) {
     return;
   }

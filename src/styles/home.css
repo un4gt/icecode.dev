@@ -7,13 +7,28 @@
   );
   text-align: center;
 }
-.home .version {
+.versions,
+.versions .channel,
+.versions .version {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  width: fit-content;
-  margin-inline: auto;
+  gap: 6px;
+}
+.versions {
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
   font: 480 var(--font-size-sm)/20px var(--mono);
+}
+/* The trimmed heading's font box extends above its visible capitals. */
+.versions .version {
+  z-index: 1;
+}
+.version + .version::before {
+  content: "";
+  height: 12px;
+  border-left: 1px solid var(--line-strong);
+  margin-right: 6px;
 }
 .version:hover {
   color: var(--accent);
@@ -54,7 +69,8 @@
   gap: var(--space-3);
   margin: var(--space-4) auto 0;
 }
-#center {
+#center,
+#android-download {
   padding-inline: var(--space-5);
 }
 .home-actions .split {
@@ -167,6 +183,7 @@
   }
 }
 @media (max-width: 880px), (pointer: coarse) {
+  .versions .version,
   .web-link,
   .split > a,
   .split summary,
@@ -181,9 +198,16 @@
   .home {
     padding-top: var(--space-2);
   }
-  .home .version {
-    min-height: var(--touch-size);
+  .versions {
     font-size: var(--font-size-xs);
+    column-gap: var(--space-2);
+  }
+  .version .server-label,
+  .version svg {
+    display: none;
+  }
+  .version + .version::before {
+    margin-right: 2px;
   }
   .home h1 {
     font-size: clamp(2.5rem, 11vw, 2.875rem);
@@ -202,7 +226,7 @@
     width: min(384px, 100% - 2 * var(--space-4));
     gap: var(--space-2);
   }
-  .home-actions #center,
+  .home-actions :is(#center, #android-download),
   .home-actions .web-link {
     flex: 1;
     padding-inline: var(--space-2);
@@ -229,7 +253,7 @@
   }
 }
 @media (max-width: 374px) {
-  .home-actions:lang(en) #center,
+  .home-actions:lang(en) :is(#center, #android-download),
   .home-actions:lang(en) .web-link {
     flex-basis: auto;
   }

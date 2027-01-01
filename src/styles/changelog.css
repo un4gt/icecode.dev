@@ -46,10 +46,34 @@
   border-color: var(--accent);
   outline: 1px solid var(--accent);
 }
+.log-header:has(~ .log-filters) {
+  margin-bottom: var(--space-4);
+}
+.log-filters {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.log-filters button {
+  padding-inline: var(--space-3);
+  min-height: var(--control-height-sm);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  color: var(--muted);
+}
+.log-filters button:hover {
+  background: var(--tint);
+}
+.log-filters [aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--accent);
+}
 .timeline {
   margin-left: var(--space-2);
 }
 .timeline article {
+  scroll-margin-top: var(--space-4);
   position: relative;
   display: grid;
   grid-template-columns: 18.1% minmax(0, 1fr);
@@ -91,7 +115,14 @@
 [data-theme="light"] .timeline article::after {
   background: var(--brand);
 }
+.log-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
 .timeline time {
+  color: var(--fg);
   align-self: start;
   font: 450 var(--font-size-base)/28px var(--mono);
 }
@@ -149,6 +180,7 @@
 }
 .log-downloads {
   gap: var(--space-3);
+  flex-wrap: wrap;
   margin: var(--space-4) 0 var(--space-2);
 }
 .log-downloads a {
@@ -199,6 +231,7 @@
   }
 }
 @media (max-width: 760px), (pointer: coarse) {
+  .log-filters button,
   .log-header label,
   .log-downloads a,
   .log-links a {
@@ -206,6 +239,19 @@
   }
 }
 @media (max-width: 760px) {
+  .log-filters {
+    margin-bottom: var(--space-4);
+  }
+  .log-filters button {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-sm);
+    min-width: var(--touch-size);
+  }
+  .log-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
   .changelog {
     margin-top: var(--space-6);
     width: calc(100% - 2 * var(--space-4));

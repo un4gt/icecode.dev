@@ -5,8 +5,7 @@ import Preview from "../../components/Preview.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import { capture, themes } from "../../lib/captures";
-import { latest } from "../../lib/releases";
-import { packagesFor } from "../../lib/packages";
+import { latestInstallers, latestReleases } from "../../lib/releases";
 import { locales, link, translate } from "../../lib/site";
 import "../../styles/home.css";
 
@@ -17,7 +16,11 @@ const description = t(
   "原生、轻量，随处可用的 AI 编程工作台。",
   "A lightweight, native AI coding workspace, wherever you are.",
 );
-const installers = latest ? packagesFor(latest) : [];
+const commonChannel = latestReleases.every((release) => release.channel === latestReleases[0].channel)
+  ? latestReleases[0]?.channel
+  : undefined;
+const android = latestInstallers.find((item) => item.platform === "android");
+const androidUrl = link(lang, "download") + "#android";
 const platforms = [
   { name: "desktop", label: "Desktop", Icon: Monitor },
   { name: "web", label: "Web", Icon: Globe },
@@ -34,13 +37,22 @@ const available = platforms
 <Site {lang} page="home" title="ICE Code — One workspace. Every coding agent." {description}>
   <div class="home">
     <ReleaseStatus {lang} />
-    {latest && (
-      <a class="version" href={link(lang, "changelog")} title={latest.tag}>
-        <span class="dot" />
-        {latest.channel}
-        <span>{latest.version}</span>
-        <ArrowUpRight size={14} />
-      </a>
+    {latestReleases.length > 0 && (
+      <div class="versions">
+        {commonChannel && <span class="channel"><span class="dot" />{commonChannel}</span>}
+        {latestReleases.map((release) => (
+          <a class="version" href={link(lang, "changelog") + "#" + release.anchor} title={release.tag}>
+            <span>
+              {release.product === "desktop" ? (
+                <>Desktop<span class="server-label"> / Server</span></>
+              ) : release.label}{" "}
+              {release.version}
+            </span>
+            {!commonChannel && " " + release.channel}
+            <ArrowUpRight size={14} />
+          </a>
+        ))}
+      </div>
     )}
     <h1>
       <strong>ICE</strong> Code
@@ -54,8 +66,14 @@ const available = platforms
         <Download size={18} />
         {t("下载中心", "Downloads")}
       </a>
-      {installers
-        .filter((item) => item.platform !== "server")
+      {android && (
+        <a class="primary" id="android-download" data-download="android" href={androidUrl} hidden>
+          <PlatformIcon platform="android" size={18} />
+          {t("下载 APK", "Get APK")}
+        </a>
+      )}
+      {latestInstallers
+        .filter((item) => item.platform === "windows" || item.platform === "linux")
         .map(({ platform, files }) => {
           const os = platform === "windows" ? "Windows" : "Linux";
           return (
@@ -69,8 +87,8 @@ const available = platforms
                   <ChevronDown size={16} />
                 </summary>
                 <div class="options">
-                  {installers.map((item) => (
-                    <a href={item.files[0].url}>
+                  {latestInstallers.map((item) => (
+                    <a href={item.platform === "android" ? androidUrl : item.files[0].url}>
                       <PlatformIcon platform={item.platform} size={16} />
                       {item.label}
                     </a>
@@ -117,13 +135,13 @@ const available = platforms
   </div>
 </Site>
 <script>
-  import { desktopPlatform } from "../../lib/device";
+  import { downloadPlatform } from "../../lib/device";
 
   const phone = matchMedia("(max-width: 760px)");
   const downloads = document.querySelectorAll<HTMLElement>("[data-download]");
   const center = document.getElementById("center")!;
   function suggestPackage() {
-    const os = desktopPlatform();
+    const os = downloadPlatform();
     center.hidden = false;
     for (const item of downloads) {
       item.hidden = item.dataset.download !== os;

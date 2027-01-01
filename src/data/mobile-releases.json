@@ -1,0 +1,104 @@
+{
+  "verified": "2027-01-01T22:26:31.817Z",
+  "releases": [
+    {
+      "tag": "v0.1.2-nightly",
+      "version": "v0.1.2",
+      "published": "2027-01-01T22:06:55Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code-mobile/releases/tag/v0.1.2-nightly",
+      "notes": [
+        "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设备请选择 armeabi-v7a，x86_64 模拟器请选择 x86_64。"
+      ],
+      "packages": {
+        "android": [
+          {
+            "name": "ICE-Code-Mobile-v0.1.2-nightly-arm64-v8a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.2-nightly/ICE-Code-Mobile-v0.1.2-nightly-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.2-nightly-armeabi-v7a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.2-nightly/ICE-Code-Mobile-v0.1.2-nightly-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.2-nightly-x86_64.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.2-nightly/ICE-Code-Mobile-v0.1.2-nightly-x86_64.apk",
+            "abi": "x86_64"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.2-nightly/SHA256SUMS.txt"
+      }
+    },
+    {
+      "tag": "v0.1.1-nightly",
+      "version": "v0.1.1",
+      "published": "2027-01-01T14:01:06Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code-mobile/releases/tag/v0.1.1-nightly",
+      "notes": [
+        "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设备请选择 armeabi-v7a，x86_64 模拟器请选择 x86_64。"
+      ],
+      "packages": {
+        "android": [
+          {
+            "name": "ICE-Code-Mobile-v0.1.1-nightly-arm64-v8a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.1-nightly/ICE-Code-Mobile-v0.1.1-nightly-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.1-nightly-armeabi-v7a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.1-nightly/ICE-Code-Mobile-v0.1.1-nightly-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.1-nightly-x86_64.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.1-nightly/ICE-Code-Mobile-v0.1.1-nightly-x86_64.apk",
+            "abi": "x86_64"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.1-nightly/SHA256SUMS.txt"
+      }
+    },
+    {
+      "tag": "v0.1.0-nightly",
+      "version": "v0.1.0",
+      "published": "2026-12-31T20:45:41Z",
+      "channel": "Nightly",
+      "url": "https://github.com/un4gt/ice-code-mobile/releases/tag/v0.1.0-nightly",
+      "notes": [
+        "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设备请选择 armeabi-v7a，x86_64 模拟器请选择 x86_64。"
+      ],
+      "packages": {
+        "android": [
+          {
+            "name": "ICE-Code-Mobile-v0.1.0-nightly-arm64-v8a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.0-nightly/ICE-Code-Mobile-v0.1.0-nightly-arm64-v8a.apk",
+            "abi": "arm64-v8a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.0-nightly-armeabi-v7a.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.0-nightly/ICE-Code-Mobile-v0.1.0-nightly-armeabi-v7a.apk",
+            "abi": "armeabi-v7a"
+          },
+          {
+            "name": "ICE-Code-Mobile-v0.1.0-nightly-x86_64.apk",
+            "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.0-nightly/ICE-Code-Mobile-v0.1.0-nightly-x86_64.apk",
+            "abi": "x86_64"
+          }
+        ]
+      },
+      "checksums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/un4gt/ice-code-mobile/releases/download/v0.1.0-nightly/SHA256SUMS.txt"
+      }
+    }
+  ]
+}

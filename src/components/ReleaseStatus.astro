@@ -1,25 +1,21 @@
 ---
-import { latest, snapshotDate } from "../lib/releases";
-import { githubReleases, translate, type Language } from "../lib/site";
+import { feeds } from "../lib/releases";
+import { translate, type Language } from "../lib/site";
 interface Props {
   lang: Language;
 }
 const t = translate(Astro.props.lang);
+const unavailable = feeds.filter((feed) => !feed.releases.length || feed.snapshotDate);
 ---
 
-{!latest ? (
+{unavailable.map((feed) => (
   <p>
-    {t("暂时无法获取发行信息。", "Release data is unavailable. ")}
-    <a href={githubReleases}>GitHub Releases ↗</a>
+    {feed.label} · {feed.snapshotDate
+      ? t("发行信息快照", "Release snapshot") + " · " + feed.snapshotDate + " UTC"
+      : t("暂时无法获取发行信息", "Release data is unavailable")} ·{" "}
+    <a href={feed.url}>GitHub Releases ↗</a>
   </p>
-) : (
-  snapshotDate && (
-    <p>
-      {t("发行信息快照", "Release snapshot")} · {snapshotDate} UTC ·{" "}
-      <a href={githubReleases}>GitHub Releases ↗</a>
-    </p>
-  )
-)}
+))}
 <style>
   p {
     color: var(--muted);

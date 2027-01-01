@@ -1,5 +1,5 @@
 ---
-import { Server } from "@lucide/astro";
+import { Server, Smartphone } from "@lucide/astro";
 import type { Platform } from "../lib/packages";
 interface Props {
   platform: Platform;
@@ -11,6 +11,8 @@ const { platform, size = 28, solid = false } = Astro.props;
 
 {platform === "server" ? (
   <Server {size} aria-hidden="true" />
+) : platform === "android" ? (
+  <Smartphone {size} aria-hidden="true" />
 ) : (
   <svg
     width={size}

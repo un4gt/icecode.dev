@@ -2,13 +2,16 @@ export const platforms = {
   windows: "Windows x64",
   linux: "Linux x64",
   server: "Linux Server",
+  android: "Android",
 };
 
+export const androidAbis = ["arm64-v8a", "armeabi-v7a", "x86_64"] as const;
 export type Platform = keyof typeof platforms;
 export interface Asset {
   name: string;
   url: string;
   mirror?: string;
+  abi?: (typeof androidAbis)[number];
 }
 export interface Release {
   tag: string;

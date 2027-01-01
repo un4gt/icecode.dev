@@ -1,11 +1,11 @@
 ---
 title: 下载安装
-description: 获取安装包，核对文件并启动桌面端。
+description: 选择 Desktop、独立 Server 或 Android 安装包，并核对校验和。
 ---
 
 ## 选择安装包
 
-从同一个发行版本下载安装包和 `SHA256SUMS`。GitHub 与 CNB 提供相同文件时，可以任选一个来源。Nightly 是预览版本。
+从同一个发行版本下载安装包和校验文件。Desktop 和 Server 使用 `SHA256SUMS`，Android 使用 `SHA256SUMS.txt`。GitHub 与 CNB 提供相同文件时，可以任选一个来源。Nightly 是预览版本。
 
 [前往下载中心 ↗](/download/)
 
@@ -32,3 +32,11 @@ description: 获取安装包，核对文件并启动桌面端。
 [查看发行文档 ↗](https://github.com/un4gt/ice-code/blob/main/RELEASE.md)
 
 [Web 连接指南 ↗](/docs/web/)
+
+## Android
+
+在下载中心展开 Android 安装文件列表。大多数手机和平板选择 `arm64-v8a`，32 位 ARM 设备选择 `armeabi-v7a`，x86_64 模拟器选择 `x86_64`。
+
+核对 APK 的 SHA-256 后打开文件安装。保持电脑上的 ICE Code 在线，在「设置 → 共享与访问 → 已授权客户端」创建配对链接。用 ICE Code Mobile 扫码或粘贴链接，核对电脑地址后点「确认连接」。
+
+[下载 Android 版 ↗](/download/#android)

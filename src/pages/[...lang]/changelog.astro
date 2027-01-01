@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown, Download, Search } from "@lucide/astro";
 import Site from "../../layouts/Site.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
-import { releases } from "../../lib/releases";
+import { feeds, releases } from "../../lib/releases";
 import { packagesFor } from "../../lib/packages";
 import { locales, translate } from "../../lib/site";
 import "../../styles/changelog.css";
@@ -14,6 +14,7 @@ const t = translate(lang);
 const title = t("更新日志", "Changelog");
 const description = t("按版本查看发布记录与下载链接。", "Browse release notes and downloads by version.");
 const search = t("搜索版本", "Search versions");
+const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设备请选择 armeabi-v7a，x86_64 模拟器请选择 x86_64。";
 ---
 
 <Site page="changelog" {lang} title={title + " · ICE Code"} {description}>
@@ -31,18 +32,37 @@ const search = t("搜索版本", "Search versions");
       )}
     </div>
     <ReleaseStatus {lang} />
+    {feeds.every((feed) => feed.releases.length > 0) && (
+      <div class="log-filters" role="group" aria-label={t("筛选平台", "Filter by platform")}>
+        <button data-product-filter="" aria-pressed="true">{t("全部", "All")}</button>
+        {feeds.map(({ id, label }) => (
+          <button data-product-filter={id} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+    )}
     <div class="timeline">
       {releases.map((release, index) => {
         const date = release.published.slice(0, 10);
-        const files = packagesFor(release);
+        const files = packagesFor(release).flatMap(({ platform, label, files }) =>
+          (platform === "android" ? files : files.slice(0, 1)).map((file) => ({
+            platform,
+            label: file.abi ?? label,
+            file,
+          })),
+        );
+        const keywords = release.product === "android" ? "mobile 安卓 apk" : "windows linux 桌面 服务端";
         return (
           <article
-            id={release.tag}
-            data-search={[release.tag, release.channel, date, date.replaceAll("-", ".")]
+            id={release.anchor}
+            data-product={release.product}
+            data-search={[release.tag, release.channel, date, date.replaceAll("-", "."), release.label, keywords]
               .join(" ")
               .toLowerCase()}
           >
-            <time datetime={release.published}>{date.replaceAll("-", ".")}</time>
+            <div class="log-meta">
+              <time datetime={release.published}>{date.replaceAll("-", ".")}</time>
+              <span>{release.label}</span>
+            </div>
             <details open={index === 0}>
               <summary>
                 <span class="log-version">
@@ -56,13 +76,15 @@ const search = t("搜索版本", "Search versions");
                 {!!release.notes.length && (
                   <ul>
                     {release.notes.map((note) => (
-                      <li>{note}</li>
+                      <li>{note === apkNote
+                        ? t(note, "Use arm64-v8a for most phones and tablets, armeabi-v7a for 32-bit ARM devices, or x86_64 for x86_64 emulators.")
+                        : note}</li>
                     ))}
                   </ul>
                 )}
                 <div class="log-downloads">
-                  {files.map(({ label, platform, files }) => (
-                    <a href={files[0].url} title={files[0].name}>
+                  {files.map(({ label, platform, file }) => (
+                    <a href={file.url} title={file.name}>
                       <PlatformIcon {platform} size={18} solid />
                       {label} <Download size={16} />
                     </a>
@@ -86,8 +108,8 @@ const search = t("搜索版本", "Search versions");
                       <Download size={16} />
                       {t("下载此版本", "Download this release")} <ChevronDown size={16} />
                     </summary>
-                    {files.map(({ label, files }) => (
-                      <a href={files[0].url}>
+                    {files.map(({ label, file }) => (
+                      <a href={file.url}>
                         {label} <Download size={18} />
                       </a>
                     ))}
@@ -108,14 +130,34 @@ const search = t("搜索版本", "Search versions");
   const search = document.querySelector<HTMLInputElement>(".log-header input");
   const entries = Array.from(document.querySelectorAll<HTMLElement>("[data-search]"));
   const empty = document.querySelector<HTMLElement>(".no-results")!;
-  search?.addEventListener("input", () => {
-    const query = search.value.trim().toLowerCase();
-    for (const entry of entries) entry.hidden = !entry.dataset.search!.includes(query);
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-product-filter]");
+  let product = "";
+  function filterEntries() {
+    const terms = search?.value.toLowerCase().trim().split(/\s+/) ?? [];
+    for (const entry of entries) {
+      entry.hidden = (product !== "" && entry.dataset.product !== product)
+        || !terms.every((term) => entry.dataset.search!.includes(term));
+    }
     empty.hidden = entries.some((entry) => !entry.hidden);
-  });
+    for (const button of filters) {
+      button.setAttribute("aria-pressed", String(button.dataset.productFilter === product));
+    }
+  }
+  search?.addEventListener("input", filterEntries);
+  for (const button of filters) {
+    button.addEventListener("click", () => {
+      product = button.dataset.productFilter!;
+      filterEntries();
+    });
+  }
   function openTag() {
     const entry = entries.find((item) => item.id === decodeURIComponent(location.hash.slice(1)));
     if (entry) {
+      if (entry.hidden) {
+        product = "";
+        if (search) search.value = "";
+        filterEntries();
+      }
       entry.querySelector("details")!.open = true;
       entry.scrollIntoView();
     }

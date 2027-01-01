@@ -3,15 +3,18 @@ import { ArrowUpRight, Check, Download, ChevronDown, CircleAlert, ShieldCheck } 
 import Site from "../../layouts/Site.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
-import { packagesFor } from "../../lib/packages";
-import { latest } from "../../lib/releases";
+import { latestInstallers, latestReleases } from "../../lib/releases";
 import { link, locales, translate } from "../../lib/site";
 import "../../styles/download.css";
 
 export const getStaticPaths = locales;
 const { lang } = Astro.props;
 const t = translate(lang);
-const installers = latest ? packagesFor(latest) : [];
+const androidHints = {
+  "arm64-v8a": t("大多数手机和平板", "Most phones and tablets"),
+  "armeabi-v7a": t("32 位 ARM 设备", "32-bit ARM devices"),
+  x86_64: t("x86_64 模拟器", "x86_64 emulators"),
+};
 ---
 
 <Site
@@ -31,23 +34,24 @@ const installers = latest ? packagesFor(latest) : [];
       </span>
     </h1>
     <ReleaseStatus {lang} />
-    {latest && (
+    {latestReleases.length > 0 && (
       <>
         <div class="release-line">
-          <span class="dot" />
-          <span class="tag">
-            {latest.channel} ・ {latest.tag}
-          </span>
-          <a href={link(lang, "changelog")}>
-            {t("更新日志", "Changelog")}
-            <ArrowUpRight size={18} />
-          </a>
-          <a class="short-tag" href={link(lang, "changelog")} title={latest.tag}>
-            {latest.version} · {latest.channel}
-          </a>
+          {latestReleases.map((release) => (
+            <a
+              href={link(lang, "changelog") + "#" + release.anchor}
+              title={t("更新日志", "Changelog") + " · " + release.tag}
+            >
+              <span class="dot" />
+              {release.label}
+              <span class="tag">{release.tag}</span>
+              <span class="short-tag">{release.version} · {release.channel}</span>
+              <ArrowUpRight size={16} />
+            </a>
+          ))}
         </div>
-        {installers
-          .filter((item) => item.platform !== "server")
+        {latestInstallers
+          .filter((item) => item.platform === "windows" || item.platform === "linux")
           .map(({ platform, label, files }) => (
             <div class="recommendation" data-platform={platform} hidden>
               <PlatformIcon {platform} size={36} />
@@ -62,15 +66,15 @@ const installers = latest ? packagesFor(latest) : [];
             </div>
           ))}
         <h2>{t("全部平台", "All platforms")}</h2>
-        {installers.length ? (
+        {latestInstallers.length > 0 && (
           <div class="platforms">
             <div class="row table-header">
               <span>{t("平台", "Platform")}</span>
               <span>{t("安装文件", "Installer")}</span>
               <span>{t("下载来源", "Download source")}</span>
             </div>
-            {installers.map(({ platform, label, files }) => (
-              <section class="row platform">
+            {latestInstallers.map(({ platform, label, files }) => (
+              <section class="row platform" id={platform}>
                 <h3>
                   <PlatformIcon {platform} size={20} />
                   {label}
@@ -85,7 +89,14 @@ const installers = latest ? packagesFor(latest) : [];
                       <div class="options">
                         {files.map((file, index) => (
                           <button type="button" value={file.name} aria-pressed={index === 0}>
-                            <code>{file.name}</code>
+                            {file.abi ? (
+                              <span>
+                                <code>{file.abi}</code>
+                                <small>{androidHints[file.abi]}</small>
+                              </span>
+                            ) : (
+                              <code>{file.name}</code>
+                            )}
                             <Check size={16} aria-hidden="true" />
                           </button>
                         ))}
@@ -109,29 +120,36 @@ const installers = latest ? packagesFor(latest) : [];
                     </div>
                   ))}
                 </div>
+                {platform === "android" && (
+                  <a class="android-help" href={link(lang, "docs/install") + "#android"}>
+                    {t("如何选择和安装 APK", "Choosing and installing an APK")}
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
               </section>
             ))}
           </div>
-        ) : (
+        )}
+        {latestReleases.filter((release) => !Object.keys(release.packages).length).map((release) => (
           <p>
-            <a href={latest.url}>
+            <a href={release.url}>
+              {release.label} ·{" "}
               {t("暂无匹配的安装包，查看发行页", "No matching installers. View release")} ↗
             </a>
           </p>
-        )}
+        ))}
         <div class="checksum">
-          {latest.checksums && (
-            <a href={latest.checksums.url}>
-              <ShieldCheck size={18} /> {latest.checksums.name} <Download size={16} />
+          {latestReleases.map(({ label, checksums }) => checksums && (
+            <a href={checksums.url}>
+              <ShieldCheck size={18} /> {label} · {checksums.name} <Download size={16} />
             </a>
-          )}
-          {latest.channel !== "Stable" && (
+          ))}
+          {latestReleases.some((release) => release.channel !== "Stable") && (
             <p>
               <CircleAlert size={16} />
-              {latest.channel}{" "}
               {t(
-                "为预览版本，可能存在尚未发现的问题。",
-                "is a preview build and may contain undiscovered issues.",
+                "预览版本可能存在尚未发现的问题。",
+                "Preview builds may contain undiscovered issues.",
               )}
             </p>
           )}
@@ -141,9 +159,13 @@ const installers = latest ? packagesFor(latest) : [];
   </div>
 </Site>
 <script>
-  import { desktopPlatform } from "../../lib/device";
+  import { downloadPlatform } from "../../lib/device";
+  if (downloadPlatform() === "android") {
+    const android = document.getElementById("android");
+    if (android) document.querySelector(".table-header")?.after(android);
+  }
   function recommend() {
-    const platform = desktopPlatform();
+    const platform = downloadPlatform();
     for (const banner of document.querySelectorAll<HTMLElement>(".recommendation")) {
       banner.hidden = banner.dataset.platform !== platform;
     }

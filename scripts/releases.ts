@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { cnbReleases, githubReleases } from "../src/lib/site";
-import { installers, type Asset, type Platform, type Release, type ReleaseData } from "../src/lib/packages";
+import { cnbReleases, releaseSources } from "../src/lib/site";
+import { androidAbis, installers, type Asset, type Release, type ReleaseData } from "../src/lib/packages";
 
 interface GitHubRelease {
   tag_name: string;
@@ -30,8 +30,7 @@ interface MirrorRelease {
   }[];
 }
 
-const snapshot = "src/data/releases.json";
-const cache = ".cache/releases.json";
+type ReleaseSource = (typeof releaseSources)[number];
 
 function readSnapshot(path: string): ReleaseData | undefined {
   try {
@@ -86,17 +85,38 @@ function releaseNotes(body: string) {
     .slice(0, 4);
 }
 
-async function refresh(): Promise<ReleaseData> {
+function collectPackages(source: ReleaseSource, tag: string, assets: Asset[]) {
+  const packages: Release["packages"] = {};
+  if (source.id === "android") {
+    const apks = androidAbis.flatMap((abi) => {
+      const file = assets.find((asset) => asset.name === `ICE-Code-Mobile-${tag}-${abi}.apk`);
+      return file ? [{ ...file, abi }] : [];
+    });
+    if (apks.length) packages.android = apks;
+  } else {
+    for (const platform of Object.keys(installers) as (keyof typeof installers)[]) {
+      const files = installers[platform].flatMap((pattern) =>
+        assets.filter((file) => pattern.test(file.name)),
+      );
+      if (files.length) packages[platform] = files;
+    }
+  }
+  return packages;
+}
+
+async function refresh(feed: ReleaseSource): Promise<ReleaseData> {
+  const githubReleases = `https://github.com/${feed.repo}/releases`;
+  const checksumName = feed.id === "android" ? "SHA256SUMS.txt" : "SHA256SUMS";
   const [response, mirrors] = await Promise.all([
-    request("https://api.github.com/repos/un4gt/ice-code/releases?per_page=100"),
-    readMirrors(),
+    request(`https://api.github.com/repos/${feed.repo}/releases?per_page=100`),
+    feed.id === "desktop" ? readMirrors() : undefined,
   ]);
   const source: GitHubRelease[] = await response.json();
   const releases: Release[] = [];
   for (const item of source) {
     const tag = item.tag_name;
     if (item.draft || !item.published_at || !item.html_url.startsWith(githubReleases + "/tag/")) continue;
-    const mirror = mirrors.get(tag);
+    const mirror = mirrors?.get(tag);
     const assets: Asset[] = [];
     for (const file of item.assets) {
       const url = file.browser_download_url;
@@ -120,13 +140,6 @@ async function refresh(): Promise<ReleaseData> {
       }
       assets.push(asset);
     }
-    const packages: Release["packages"] = {};
-    for (const platform of Object.keys(installers) as Platform[]) {
-      const files = installers[platform].flatMap((pattern) =>
-        assets.filter((file) => pattern.test(file.name)),
-      );
-      if (files.length) packages[platform] = files;
-    }
     const nightly = /(?:^|-)nightly(?:\.|$)/i.test(tag);
     releases.push({
       tag,
@@ -136,8 +149,8 @@ async function refresh(): Promise<ReleaseData> {
       url: item.html_url,
       mirror: assets.some((file) => file.mirror) ? mirror?.url : undefined,
       notes: releaseNotes(item.body ?? ""),
-      packages,
-      checksums: assets.find((file) => file.name === "SHA256SUMS"),
+      packages: collectPackages(feed, tag, assets),
+      checksums: assets.find((file) => file.name === checksumName),
     });
   }
   if (!releases.length) throw new Error("No published releases");
@@ -145,21 +158,25 @@ async function refresh(): Promise<ReleaseData> {
   return { verified: new Date().toISOString(), releases };
 }
 
-mkdirSync(".cache", { recursive: true });
-try {
-  const data = await refresh();
+async function updateFeed(feed: ReleaseSource) {
+  const snapshot = "src/data/" + feed.file;
+  const cache = ".cache/" + feed.file;
+  let data: ReleaseData;
+  try {
+    data = await refresh(feed);
+  } catch (error) {
+    const previous = [readSnapshot(cache), readSnapshot(snapshot)]
+      .filter((entry): entry is ReleaseData => !!entry)
+      .sort((a, b) => b.verified.localeCompare(a.verified))[0];
+    console.warn(`Cannot refresh ${feed.label}.`, error, previous?.verified ?? "No verified snapshot");
+    data = { verified: previous?.verified ?? "", releases: previous?.releases ?? [], offline: true };
+  }
   const output = JSON.stringify(data, null, 2) + "\n";
   writeFileSync(cache, output);
-  if (process.argv.includes("--snapshot")) {
-    mkdirSync("src/data", { recursive: true });
-    writeFileSync(snapshot, output);
-  }
-  console.log(`${data.releases.length} releases · ${data.releases[0].tag}`);
-} catch (error) {
-  const previous = [readSnapshot(cache), readSnapshot(snapshot)]
-    .filter((data): data is ReleaseData => !!data)
-    .sort((a, b) => b.verified.localeCompare(a.verified))[0];
-  console.warn("Cannot refresh releases.", error, previous?.verified ?? "No verified snapshot");
-  const fallback = previous ?? { verified: "", releases: [] };
-  writeFileSync(cache, JSON.stringify({ ...fallback, offline: true }));
+  if (!data.offline && process.argv.includes("--snapshot")) writeFileSync(snapshot, output);
+  console.log(`${feed.label}: ${data.releases.length} releases · ${data.releases[0]?.tag ?? "unavailable"}`);
 }
+
+mkdirSync(".cache", { recursive: true });
+if (process.argv.includes("--snapshot")) mkdirSync("src/data", { recursive: true });
+await Promise.all(releaseSources.map(updateFeed));

@@ -1,5 +1,9 @@
-export const repository = "https://github.com/un4gt/ice-code";
-export const githubReleases = repository + "/releases";
+const desktopRepo = "un4gt/ice-code";
+export const releaseSources = [
+  { id: "desktop", label: "Desktop / Server", repo: desktopRepo, file: "releases.json" },
+  { id: "android", label: "Android", repo: "un4gt/ice-code-mobile", file: "mobile-releases.json" },
+] as const;
+export const repository = "https://github.com/" + desktopRepo;
 export const cnbReleases = "https://cnb.cool/code-with-magic/ice-code-releases/-/releases";
 
 export const navigation = {
