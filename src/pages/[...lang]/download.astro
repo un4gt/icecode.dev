@@ -3,13 +3,25 @@ import { ArrowUpRight, Check, Download, ChevronDown, CircleAlert, ShieldCheck } 
 import Site from "../../layouts/Site.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
-import { latestInstallers, latestReleases } from "../../lib/releases";
+import ChannelSwitch from "../../components/ChannelSwitch.astro";
+import {
+  platforms as platformNames,
+  serializeJsonForScript,
+  type Platform,
+} from "../../lib/packages";
+import { defaultChannel, latestInstallers, latestReleases, releaseBundle, slimBundle } from "../../lib/releases";
 import { link, locales, translate } from "../../lib/site";
 import "../../styles/download.css";
 
 export const getStaticPaths = locales;
 const { lang } = Astro.props;
 const t = translate(lang);
+const hasAnyRelease = releaseBundle.availableChannels.stable || releaseBundle.availableChannels.nightly;
+const allPlatformKeys = Object.keys(platformNames) as Platform[];
+const desktopRecommendations = [
+  { platform: "windows" as const, label: platformNames.windows },
+  { platform: "linux" as const, label: platformNames.linux },
+];
 const androidHints = {
   "arm64-v8a": t("大多数手机和平板", "Most phones and tablets"),
   "armeabi-v7a": t("32 位 ARM 设备", "32-bit ARM devices"),
@@ -26,7 +38,21 @@ const androidHints = {
     "Find an ICE Code installer, choose a download source and verify checksums.",
   )}
 >
-  <div class="downloads">
+  <div
+    class="downloads"
+    data-download-page
+    data-lang={lang}
+    data-changelog-path={link(lang, "changelog")}
+    data-changelog-label={t("更新日志", "Changelog")}
+    data-installer-label={t("安装文件", "installer")}
+    data-mirror-label={t("CNB 国内镜像", "CNB mirror")}
+    data-android-help-href={link(lang, "docs/install") + "#android"}
+    data-android-help-label={t("如何选择和安装 APK", "Choosing and installing an APK")}
+    data-no-match-label={t("暂无匹配的安装包，查看发行页", "No matching installers. View release")}
+    data-hint-arm64={androidHints["arm64-v8a"]}
+    data-hint-arm32={androidHints["armeabi-v7a"]}
+    data-hint-x86={androidHints.x86_64}
+  >
     <h1>
       {t("下载", "Download")}{" "}
       <span>
@@ -34,45 +60,54 @@ const androidHints = {
       </span>
     </h1>
     <ReleaseStatus {lang} />
-    {latestReleases.length > 0 && (
+    {hasAnyRelease && (
       <>
-        <div class="release-line">
-          {latestReleases.map((release) => (
-            <a
-              href={link(lang, "changelog") + "#" + release.anchor}
-              title={t("更新日志", "Changelog") + " · " + release.tag}
-            >
-              <span class="dot" />
-              {release.label}
-              <span class="tag">{release.tag}</span>
-              <span class="short-tag">{release.version} · {release.channel}</span>
-              <ArrowUpRight size={16} />
-            </a>
-          ))}
+        <div class="release-bar">
+          <ChannelSwitch {lang} active={defaultChannel} available={releaseBundle.availableChannels} />
+          <div class="release-line" data-release-line>
+            {latestReleases.map((release) => (
+              <a
+                href={link(lang, "changelog") + "#" + release.anchor}
+                title={t("更新日志", "Changelog") + " · " + release.tag}
+              >
+                <span class="dot" />
+                {release.label}
+                <span class="tag">{release.tag}</span>
+                <span class="short-tag">{release.version} · {release.channel}</span>
+                <ArrowUpRight size={16} />
+              </a>
+            ))}
+          </div>
         </div>
-        {latestInstallers
-          .filter((item) => item.platform === "windows" || item.platform === "linux")
-          .map(({ platform, label, files }) => (
-            <div class="recommendation" data-platform={platform} hidden>
+        {desktopRecommendations.map(({ platform, label }) => {
+          const match = latestInstallers.find((item) => item.platform === platform);
+          return (
+            <div
+              class="recommendation"
+              data-platform={platform}
+              data-available={String(Boolean(match))}
+              hidden
+            >
               <PlatformIcon {platform} size={36} />
               <div>
                 <b>{label}</b>
-                <code>{files[0].name}</code>
+                <code>{match?.files[0]?.name ?? ""}</code>
               </div>
-              <a class="primary" href={files[0].url}>
+              <a class="primary" href={match?.files[0]?.url ?? "#"}>
                 <Download size={18} />
                 {t("下载 " + label.split(" ")[0] + " 版", "Download for " + label.split(" ")[0])}
               </a>
             </div>
-          ))}
+          );
+        })}
         <h2>{t("全部平台", "All platforms")}</h2>
-        {latestInstallers.length > 0 && (
-          <div class="platforms">
-            <div class="row table-header">
-              <span>{t("平台", "Platform")}</span>
-              <span>{t("安装文件", "Installer")}</span>
-              <span>{t("下载来源", "Download source")}</span>
-            </div>
+        <div class="platforms">
+          <div class="row table-header">
+            <span>{t("平台", "Platform")}</span>
+            <span>{t("安装文件", "Installer")}</span>
+            <span>{t("下载来源", "Download source")}</span>
+          </div>
+          <div data-platform-rows>
             {latestInstallers.map(({ platform, label, files }) => (
               <section class="row platform" id={platform}>
                 <h3>
@@ -129,68 +164,61 @@ const androidHints = {
               </section>
             ))}
           </div>
-        )}
-        {latestReleases.filter((release) => !Object.keys(release.packages).length).map((release) => (
-          <p>
-            <a href={release.url}>
-              {release.label} ·{" "}
-              {t("暂无匹配的安装包，查看发行页", "No matching installers. View release")} ↗
-            </a>
-          </p>
-        ))}
+        </div>
+        <div data-empty-packages hidden={!latestReleases.some((release) => !Object.keys(release.packages).length)}>
+          {latestReleases
+            .filter((release) => !Object.keys(release.packages).length)
+            .map((release) => (
+              <p>
+                <a href={release.url}>
+                  {release.label} ·{" "}
+                  {t("暂无匹配的安装包，查看发行页", "No matching installers. View release")} ↗
+                </a>
+              </p>
+            ))}
+        </div>
         <div class="checksum">
-          {latestReleases.map(({ label, checksums }) => checksums && (
-            <a href={checksums.url}>
-              <ShieldCheck size={18} /> {label} · {checksums.name} <Download size={16} />
-            </a>
-          ))}
-          {latestReleases.some((release) => release.channel !== "Stable") && (
-            <p>
-              <CircleAlert size={16} />
-              {t(
-                "预览版本可能存在尚未发现的问题。",
-                "Preview builds may contain undiscovered issues.",
-              )}
-            </p>
-          )}
+          <div class="checksum-links" data-checksum-links>
+            {latestReleases.map(
+              ({ label, checksums }) =>
+                checksums && (
+                  <a href={checksums.url}>
+                    <ShieldCheck size={18} /> {label} · {checksums.name} <Download size={16} />
+                  </a>
+                ),
+            )}
+          </div>
+          <p data-preview-notice hidden={!latestReleases.some((release) => release.channel !== "Stable")}>
+            <CircleAlert size={16} />
+            {t(
+              "预览版本可能存在尚未发现的问题。",
+              "Preview builds may contain undiscovered issues.",
+            )}
+          </p>
         </div>
       </>
     )}
+    <template id="tpl-dl-arrow"><ArrowUpRight size={16} /></template>
+    <template id="tpl-dl-arrow-sm"><ArrowUpRight size={14} /></template>
+    <template id="tpl-dl-chevron"><ChevronDown size={16} /></template>
+    <template id="tpl-dl-check"><Check size={16} aria-hidden="true" /></template>
+    <template id="tpl-dl-download"><Download size={16} /></template>
+    <template id="tpl-dl-shield"><ShieldCheck size={18} /></template>
+    {allPlatformKeys.map((platform) => (
+      <template id={`tpl-dl-platform-${platform}`}>
+        <PlatformIcon {platform} size={20} />
+      </template>
+    ))}
+    <script
+      is:inline
+      id="ice-release-payload"
+      type="application/json"
+      set:html={serializeJsonForScript(slimBundle)}
+    />
   </div>
 </Site>
 <script>
-  import { downloadPlatform } from "../../lib/device";
-  if (downloadPlatform() === "android") {
-    const android = document.getElementById("android");
-    if (android) document.querySelector(".table-header")?.after(android);
-  }
-  function recommend() {
-    const platform = downloadPlatform();
-    for (const banner of document.querySelectorAll<HTMLElement>(".recommendation")) {
-      banner.hidden = banner.dataset.platform !== platform;
-    }
-  }
-  recommend();
-  matchMedia("(max-width: 760px)").addEventListener("change", recommend);
-  for (const menu of document.querySelectorAll<HTMLDetailsElement>(".filename .dropdown")) {
-    const filename = menu.querySelector("summary code")!;
-    const options = menu.querySelector<HTMLElement>(".options")!;
-    const buttons = options.querySelectorAll("button");
-    const sources = menu.closest(".platform")!.querySelectorAll<HTMLElement>(".sources > div");
-    buttons.forEach((button, index) => {
-      button.addEventListener("click", () => {
-        filename.textContent = button.value;
-        buttons.forEach((item, i) => {
-          item.setAttribute("aria-pressed", String(i === index));
-          sources[i].hidden = i !== index;
-        });
-      });
-    });
-    menu.addEventListener("toggle", () => {
-      if (!menu.open) return;
-      const { top, bottom } = menu.getBoundingClientRect();
-      const below = window.innerHeight - bottom;
-      menu.classList.toggle("opens-above", below < options.offsetHeight + 12 && top > below);
-    });
-  }
+  import { initDownloadPage } from "../../scripts/release-view";
+
+  initDownloadPage();
 </script>

@@ -1,0 +1,44 @@
+---
+import type { ChannelKey } from "../lib/packages";
+import { translate, type Language } from "../lib/site";
+
+interface Props {
+  lang: Language;
+  active: ChannelKey;
+  available: Record<ChannelKey, boolean>;
+}
+
+const { lang, active, available } = Astro.props;
+const t = translate(lang);
+const options: { key: ChannelKey; label: string; emptyHint: string }[] = [
+  {
+    key: "stable",
+    label: "Stable",
+    emptyHint: t("暂无正式版", "No stable release yet"),
+  },
+  {
+    key: "nightly",
+    label: "Nightly",
+    emptyHint: t("暂无预览版", "No nightly release yet"),
+  },
+];
+---
+
+<div class="channel-switch" role="group" aria-label={t("发行通道", "Release channel")} data-channel-switch>
+  {options.map(({ key, label, emptyHint }) => {
+    const enabled = available[key];
+    const selected = active === key && enabled;
+    return (
+      <button
+        type="button"
+        data-channel-option={key}
+        data-empty-hint={emptyHint}
+        aria-pressed={selected}
+        disabled={!enabled}
+        title={!enabled ? emptyHint : undefined}
+      >
+        {label}
+      </button>
+    );
+  })}
+</div>

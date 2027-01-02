@@ -4,8 +4,14 @@ import Site from "../../layouts/Site.astro";
 import Preview from "../../components/Preview.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
+import ChannelSwitch from "../../components/ChannelSwitch.astro";
 import { capture, themes } from "../../lib/captures";
-import { latestInstallers, latestReleases } from "../../lib/releases";
+import {
+  platforms as platformNames,
+  serializeJsonForScript,
+  type Platform,
+} from "../../lib/packages";
+import { defaultChannel, latestInstallers, latestReleases, releaseBundle, slimBundle } from "../../lib/releases";
 import { locales, link, translate } from "../../lib/site";
 import "../../styles/home.css";
 
@@ -16,11 +22,11 @@ const description = t(
   "原生、轻量，随处可用的 AI 编程工作台。",
   "A lightweight, native AI coding workspace, wherever you are.",
 );
-const commonChannel = latestReleases.every((release) => release.channel === latestReleases[0].channel)
-  ? latestReleases[0]?.channel
-  : undefined;
+const hasAnyRelease = releaseBundle.availableChannels.stable || releaseBundle.availableChannels.nightly;
 const android = latestInstallers.find((item) => item.platform === "android");
 const androidUrl = link(lang, "download") + "#android";
+const desktopPlatforms = ["windows", "linux"] as const;
+const allPlatformKeys = Object.keys(platformNames) as Platform[];
 const platforms = [
   { name: "desktop", label: "Desktop", Icon: Monitor },
   { name: "web", label: "Web", Icon: Globe },
@@ -35,11 +41,20 @@ const available = platforms
 ---
 
 <Site {lang} page="home" title="ICE Code — One workspace. Every coding agent." {description}>
-  <div class="home">
+  <div
+    class="home"
+    data-home-releases
+    data-lang={lang}
+    data-download-path={link(lang, "download")}
+    data-changelog-path={link(lang, "changelog")}
+    data-all-downloads-label={t("下载中心", "All downloads")}
+    data-apk-label={t("下载 APK", "Get APK")}
+    data-nightly-apk-label={t("下载 Nightly APK", "Get Nightly APK")}
+  >
     <ReleaseStatus {lang} />
-    {latestReleases.length > 0 && (
-      <div class="versions">
-        {commonChannel && <span class="channel"><span class="dot" />{commonChannel}</span>}
+    <div class="release-hero" hidden={!hasAnyRelease}>
+      <ChannelSwitch {lang} active={defaultChannel} available={releaseBundle.availableChannels} />
+      <div class="versions" data-home-versions hidden={!latestReleases.length}>
         {latestReleases.map((release) => (
           <a class="version" href={link(lang, "changelog") + "#" + release.anchor} title={release.tag}>
             <span>
@@ -48,12 +63,11 @@ const available = platforms
               ) : release.label}{" "}
               {release.version}
             </span>
-            {!commonChannel && " " + release.channel}
             <ArrowUpRight size={14} />
           </a>
         ))}
       </div>
-    )}
+    </div>
     <h1>
       <strong>ICE</strong> Code
     </h1>
@@ -66,42 +80,51 @@ const available = platforms
         <Download size={18} />
         {t("下载中心", "Downloads")}
       </a>
-      {android && (
-        <a class="primary" id="android-download" data-download="android" href={androidUrl} hidden>
-          <PlatformIcon platform="android" size={18} />
-          {t("下载 APK", "Get APK")}
-        </a>
-      )}
-      {latestInstallers
-        .filter((item) => item.platform === "windows" || item.platform === "linux")
-        .map(({ platform, files }) => {
-          const os = platform === "windows" ? "Windows" : "Linux";
-          return (
-            <div class="primary split" hidden data-download={platform}>
-              <a href={files[0].url}>
-                <PlatformIcon {platform} solid size={18} />
-                {t(`下载 ${os} 版`, `Download for ${os}`)}
-              </a>
-              <details class="dropdown">
-                <summary aria-label={t("其他下载选项", "Other downloads")}>
-                  <ChevronDown size={16} />
-                </summary>
-                <div class="options">
-                  {latestInstallers.map((item) => (
-                    <a href={item.platform === "android" ? androidUrl : item.files[0].url}>
-                      <PlatformIcon platform={item.platform} size={16} />
-                      {item.label}
-                    </a>
-                  ))}
-                  <a href={link(lang, "download")}>
-                    <Download size={16} />
-                    {t("下载中心", "All downloads")}
+      <a
+        class="primary"
+        id="android-download"
+        data-download="android"
+        data-available={String(Boolean(android))}
+        href={androidUrl}
+        hidden
+      >
+        <PlatformIcon platform="android" size={18} />
+        <span data-apk-text>{t("下载 APK", "Get APK")}</span>
+      </a>
+      {desktopPlatforms.map((platform) => {
+        const os = platform === "windows" ? "Windows" : "Linux";
+        const match = latestInstallers.find((item) => item.platform === platform);
+        return (
+          <div
+            class="primary split"
+            hidden
+            data-download={platform}
+            data-available={String(Boolean(match))}
+          >
+            <a data-split-primary href={match?.files[0]?.url ?? link(lang, "download")}>
+              <PlatformIcon {platform} solid size={18} />
+              {t(`下载 ${os} 版`, `Download for ${os}`)}
+            </a>
+            <details class="dropdown">
+              <summary aria-label={t("其他下载选项", "Other downloads")}>
+                <ChevronDown size={16} />
+              </summary>
+              <div class="options">
+                {latestInstallers.map((item) => (
+                  <a href={item.platform === "android" ? androidUrl : item.files[0].url}>
+                    <PlatformIcon platform={item.platform} size={16} />
+                    {item.label}
                   </a>
-                </div>
-              </details>
-            </div>
-          );
-        })}
+                ))}
+                <a href={link(lang, "download")}>
+                  <Download size={16} />
+                  {t("下载中心", "All downloads")}
+                </a>
+              </div>
+            </details>
+          </div>
+        );
+      })}
       <a class="web-link" href={link(lang, "docs/web")}>
         <BookOpen size={16} />
         {t("Web 连接指南", "Web setup guide")}
@@ -132,25 +155,27 @@ const available = platforms
         </div>
       </section>
     )}
+    <template id="tpl-icon-arrow"><ArrowUpRight size={14} /></template>
+    <template id="tpl-icon-download-sm"><Download size={16} /></template>
+    {allPlatformKeys.map((platform) => (
+      <template id={`tpl-platform-${platform}`}>
+        <PlatformIcon {platform} size={16} />
+      </template>
+    ))}
+    <script
+      is:inline
+      id="ice-release-payload"
+      type="application/json"
+      set:html={serializeJsonForScript(slimBundle)}
+    />
   </div>
 </Site>
 <script>
-  import { downloadPlatform } from "../../lib/device";
+  import { initHomePage } from "../../scripts/release-view";
+
+  initHomePage();
 
   const phone = matchMedia("(max-width: 760px)");
-  const downloads = document.querySelectorAll<HTMLElement>("[data-download]");
-  const center = document.getElementById("center")!;
-  function suggestPackage() {
-    const os = downloadPlatform();
-    center.hidden = false;
-    for (const item of downloads) {
-      item.hidden = item.dataset.download !== os;
-      if (!item.hidden) center.hidden = true;
-    }
-  }
-  suggestPackage();
-  phone.addEventListener("change", suggestPackage);
-
   const showcase = document.querySelector<HTMLElement>(".showcase");
   if (showcase) {
     const tabs = Array.from(showcase.querySelectorAll<HTMLButtonElement>('[role="tab"]'));

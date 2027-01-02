@@ -1,5 +1,5 @@
 .home {
-  padding: 28px 0 5vw;
+  padding: 20px 0 5vw;
   background: radial-gradient(
     ellipse 440px 220px at 50% 200px,
     color-mix(in srgb, var(--accent) 2.4%, transparent),
@@ -7,17 +7,25 @@
   );
   text-align: center;
 }
+.release-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
 .versions,
-.versions .channel,
 .versions .version {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .versions {
   justify-content: center;
   flex-wrap: wrap;
   column-gap: var(--space-3);
+  color: var(--muted);
   font: 480 var(--font-size-sm)/20px var(--mono);
 }
 /* The trimmed heading's font box extends above its visible capitals. */
@@ -34,7 +42,7 @@
   color: var(--accent);
 }
 .home h1 {
-  margin-top: 6px;
+  margin-top: 10px;
   font: 520 4rem/1.05 var(--display);
   letter-spacing: -0.035em;
   word-spacing: -0.045em;

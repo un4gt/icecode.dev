@@ -16,6 +16,7 @@
   color: var(--brand);
   font-weight: 790;
 }
+.release-bar,
 .release-line,
 .release-line a,
 .recommendation,
@@ -24,13 +25,19 @@
 .sources > div,
 .sources a,
 .checksum,
+.checksum-links,
 .checksum a,
 .checksum p {
   display: flex;
   align-items: center;
 }
+.release-bar {
+  margin: var(--space-3) 0 var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
 .release-line {
-  margin: var(--space-2) 0 var(--space-6);
+  margin: 0;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-6);
 }
@@ -203,6 +210,10 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
+.checksum-links {
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
 .checksum a,
 .checksum p {
   gap: var(--space-2);
@@ -215,9 +226,25 @@
   font-weight: 550;
   min-height: var(--control-height-md);
 }
-.checksum a + p {
+.checksum-links:not(:empty) + p {
   padding-left: var(--space-5);
   border-left: 1px solid var(--line-strong);
+}
+.unavailable-note {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+.switch-channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height-md);
+  color: var(--accent);
+  font-weight: 550;
+}
+.switch-channel-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .downloads a:not(.primary):hover {
   text-decoration: underline;
@@ -237,7 +264,7 @@
   }
 }
 @media (max-width: 900px) {
-  .checksum a + p {
+  .checksum-links:not(:empty) + p {
     border-left: none;
     padding-left: 0;
   }
@@ -281,9 +308,16 @@
   .recommendation {
     display: none;
   }
+  .release-bar {
+    display: block;
+    margin: var(--space-3) 0 var(--space-2);
+  }
+  .release-bar .channel-switch {
+    margin-bottom: var(--space-1);
+  }
   .release-line {
     display: block;
-    margin: 0 0 var(--space-2);
+    margin: 0;
   }
   .release-line a {
     width: fit-content;
@@ -347,16 +381,29 @@
   .sources a + a::before {
     display: none;
   }
-  .sources a:last-child {
+  .sources a:last-child,
+  .unavailable-platform .switch-channel-link {
     color: var(--on-mint);
     background: var(--mint);
     border-color: transparent;
   }
-  .checksum {
+  .unavailable-platform .switch-channel-link {
+    justify-content: center;
+    flex: 1;
+    min-height: var(--touch-size);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .checksum,
+  .checksum-links {
     display: block;
     border: none;
     margin-top: var(--space-4);
     padding: 0;
+  }
+  .checksum-links {
+    margin-top: 0;
   }
   .checksum a {
     justify-content: center;
@@ -370,7 +417,7 @@
     margin-top: var(--space-2);
   }
   .checksum p,
-  .checksum a + p {
+  .checksum-links:not(:empty) + p {
     margin-top: var(--space-4);
     padding: 0;
     border: none;

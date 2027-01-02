@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/",
+    "/en",
+    "/en/",
+    "/download",
+    "/download/",
+    "/en/download",
+    "/en/download/",
+    "/changelog",
+    "/changelog/",
+    "/en/changelog",
+    "/en/changelog/"
+  ],
+  "exclude": []
+}

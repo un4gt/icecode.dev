@@ -3,8 +3,13 @@ import { ArrowUpRight, ChevronDown, Download, Search } from "@lucide/astro";
 import Site from "../../layouts/Site.astro";
 import PlatformIcon from "../../components/PlatformIcon.astro";
 import ReleaseStatus from "../../components/ReleaseStatus.astro";
-import { feeds, releases } from "../../lib/releases";
-import { packagesFor } from "../../lib/packages";
+import { feeds, releaseBundle, releases } from "../../lib/releases";
+import {
+  packagesFor,
+  platforms as platformNames,
+  serializeJsonForScript,
+  type Platform,
+} from "../../lib/packages";
 import { locales, translate } from "../../lib/site";
 import "../../styles/changelog.css";
 
@@ -15,10 +20,27 @@ const title = t("更新日志", "Changelog");
 const description = t("按版本查看发布记录与下载链接。", "Browse release notes and downloads by version.");
 const search = t("搜索版本", "Search versions");
 const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设备请选择 armeabi-v7a，x86_64 模拟器请选择 x86_64。";
+const allPlatformKeys = Object.keys(platformNames) as Platform[];
+const initialSignature = releases
+  .map((entry) => {
+    const mirrors = packagesFor(entry)
+      .flatMap((group) => group.files)
+      .map((file) => (file.mirror ? "1" : "0"))
+      .join("");
+    return `${entry.anchor}:${entry.mirror ? "1" : "0"}:${mirrors}`;
+  })
+  .join("|");
 ---
 
 <Site page="changelog" {lang} title={title + " · ICE Code"} {description}>
-  <div class="changelog">
+  <div
+    class="changelog"
+    data-changelog-page
+    data-lang={lang}
+    data-notes-label={t("查看发行说明", "Release notes")}
+    data-mirror-label={t("CNB 国内镜像", "CNB mirror")}
+    data-mobile-download-label={t("下载此版本", "Download this release")}
+  >
     <div class="log-header">
       <div>
         <p>{description}</p>
@@ -32,15 +54,26 @@ const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设
       )}
     </div>
     <ReleaseStatus {lang} />
-    {feeds.every((feed) => feed.releases.length > 0) && (
-      <div class="log-filters" role="group" aria-label={t("筛选平台", "Filter by platform")}>
-        <button data-product-filter="" aria-pressed="true">{t("全部", "All")}</button>
-        {feeds.map(({ id, label }) => (
-          <button data-product-filter={id} aria-pressed="false">{label}</button>
-        ))}
+    {!!releases.length && (
+      <div class="log-toolbar">
+        {feeds.every((feed) => feed.releases.length > 0) && (
+          <div class="log-filters" role="group" aria-label={t("平台", "Platform")}>
+            <button type="button" data-product-filter="" aria-pressed="true">{t("全部", "All")}</button>
+            {feeds.map(({ id, label }) => (
+              <button type="button" data-product-filter={id} aria-pressed="false">{label}</button>
+            ))}
+          </div>
+        )}
+        <div class="log-filters channel-filters" role="group" aria-label={t("发行通道", "Release channel")}>
+          <button type="button" data-channel-filter="" aria-pressed="true">
+            {t("全部版本", "All channels")}
+          </button>
+          <button type="button" data-channel-filter="stable" aria-pressed="false">Stable</button>
+          <button type="button" data-channel-filter="nightly" aria-pressed="false">Nightly</button>
+        </div>
       </div>
     )}
-    <div class="timeline">
+    <div class="timeline" data-signature={initialSignature}>
       {releases.map((release, index) => {
         const date = release.published.slice(0, 10);
         const files = packagesFor(release).flatMap(({ platform, label, files }) =>
@@ -50,11 +83,13 @@ const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设
             file,
           })),
         );
-        const keywords = release.product === "android" ? "mobile 安卓 apk" : "windows linux 桌面 服务端";
+        const keywords =
+          release.product === "android" ? "android mobile 安卓 apk" : "windows linux 桌面 服务端";
         return (
           <article
             id={release.anchor}
             data-product={release.product}
+            data-channel={release.channelKey}
             data-search={[release.tag, release.channel, date, date.replaceAll("-", "."), release.label, keywords]
               .join(" ")
               .toLowerCase()}
@@ -67,7 +102,7 @@ const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设
               <summary>
                 <span class="log-version">
                   {release.version}
-                  <span>{release.channel}</span>
+                  <span data-badge-channel={release.channelKey}>{release.channel}</span>
                 </span>
                 <code>{release.tag}</code>
                 <ChevronDown size={18} />
@@ -76,9 +111,14 @@ const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设
                 {!!release.notes.length && (
                   <ul>
                     {release.notes.map((note) => (
-                      <li>{note === apkNote
-                        ? t(note, "Use arm64-v8a for most phones and tablets, armeabi-v7a for 32-bit ARM devices, or x86_64 for x86_64 emulators.")
-                        : note}</li>
+                      <li>
+                        {note === apkNote
+                          ? t(
+                              note,
+                              "Use arm64-v8a for most phones and tablets, armeabi-v7a for 32-bit ARM devices, or x86_64 for x86_64 emulators.",
+                            )
+                          : note}
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -124,44 +164,26 @@ const apkNote = "多数安卓手机和平板请选择 arm64-v8a，32 位 ARM 设
     <p class="no-results" hidden role="status">
       {t("没有匹配的版本。", "No matching versions.")}
     </p>
+    <template id="tpl-log-chevron"><ChevronDown size={18} /></template>
+    <template id="tpl-log-chevron-sm"><ChevronDown size={16} /></template>
+    <template id="tpl-log-download"><Download size={16} /></template>
+    <template id="tpl-log-download-lg"><Download size={18} /></template>
+    <template id="tpl-log-arrow"><ArrowUpRight size={16} /></template>
+    {allPlatformKeys.map((platform) => (
+      <template id={`tpl-log-platform-${platform}`}>
+        <PlatformIcon {platform} size={18} solid />
+      </template>
+    ))}
+    <script
+      is:inline
+      id="ice-release-payload"
+      type="application/json"
+      set:html={serializeJsonForScript(releaseBundle)}
+    />
   </div>
 </Site>
 <script>
-  const search = document.querySelector<HTMLInputElement>(".log-header input");
-  const entries = Array.from(document.querySelectorAll<HTMLElement>("[data-search]"));
-  const empty = document.querySelector<HTMLElement>(".no-results")!;
-  const filters = document.querySelectorAll<HTMLButtonElement>("[data-product-filter]");
-  let product = "";
-  function filterEntries() {
-    const terms = search?.value.toLowerCase().trim().split(/\s+/) ?? [];
-    for (const entry of entries) {
-      entry.hidden = (product !== "" && entry.dataset.product !== product)
-        || !terms.every((term) => entry.dataset.search!.includes(term));
-    }
-    empty.hidden = entries.some((entry) => !entry.hidden);
-    for (const button of filters) {
-      button.setAttribute("aria-pressed", String(button.dataset.productFilter === product));
-    }
-  }
-  search?.addEventListener("input", filterEntries);
-  for (const button of filters) {
-    button.addEventListener("click", () => {
-      product = button.dataset.productFilter!;
-      filterEntries();
-    });
-  }
-  function openTag() {
-    const entry = entries.find((item) => item.id === decodeURIComponent(location.hash.slice(1)));
-    if (entry) {
-      if (entry.hidden) {
-        product = "";
-        if (search) search.value = "";
-        filterEntries();
-      }
-      entry.querySelector("details")!.open = true;
-      entry.scrollIntoView();
-    }
-  }
-  window.addEventListener("hashchange", openTag);
-  if (location.hash) openTag();
+  import { initChangelogPage } from "../../scripts/release-view";
+
+  initChangelogPage();
 </script>
